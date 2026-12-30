@@ -125,6 +125,74 @@ Retorne EXCLUSIVAMENTE um objeto JSON válido com exatamente estas chaves:
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: 'application/json' }
     };
+  } else if (action === 'gerar_do_pdf') {
+    const {
+      texto,
+      sigla,
+      materia,
+      titulo,
+      quantidade = 10,
+      dificuldade = 'media',
+      trilhas = ['analista', 'assistente'],
+      gerarResumo = false,
+      paginas = ''
+    } = body;
+
+    const textoLimpo = String(texto || '').trim().slice(0, 95000);
+    if (!textoLimpo || textoLimpo.length < 100) {
+      return res.status(400).json({ error: 'Texto do PDF insuficiente para gerar questões.' });
+    }
+    if (!sigla || !materia || !titulo) {
+      return res.status(400).json({ error: 'Informe matéria e título da aula.' });
+    }
+
+    const qtd = Math.max(1, Math.min(15, Number(quantidade) || 10));
+    const difPermitidas = ['facil', 'media', 'dificil', 'mista'];
+    const dif = difPermitidas.includes(dificuldade) ? dificuldade : 'mista';
+    const instrucaoDif = dif === 'mista'
+      ? 'Varie a dificuldade de forma equilibrada entre "facil", "media" e "dificil".'
+      : `Todas as questões devem ter dificuldade "${dif}".`;
+    const instrucaoResumo = gerarResumo
+      ? `- "resumo": objeto JSON com exatamente estas chaves:
+  - "conteudo_md": string em Markdown bem organizado (use ## para seções, **negrito** e listas com *) resumindo os pontos mais cobráveis deste trecho da aula (regras, exceções, prazos e diferenças que o Cebraspe costuma inverter).
+  - "pontos_chave": array com 5 a 7 strings curtas para revisão rápida de véspera.
+  - "nota_atualizacao": string curta apenas se o PDF citar norma já revogada ou alterada na legislação vigente (ex.: Lei 8.666/93), ou null se não houver.`
+      : '- "resumo": null';
+
+    expectJson = true;
+
+    const prompt = `Com base EXCLUSIVAMENTE no conteúdo da aula em PDF abaixo, crie exatamente ${qtd} questões INÉDITAS no estilo Cebraspe (julgamento CERTO ou ERRADO)${gerarResumo ? ' e um resumo objetivo de alto rendimento' : ''}.
+
+Dados da aula:
+- Matéria: ${materia} (sigla: ${sigla})
+- Aula / Tópico: ${titulo}${paginas ? `\n- Páginas analisadas: ${paginas}` : ''}
+- Trilhas: ${JSON.stringify(trilhas)}
+
+Regras para as questões:
+- Crie itens INÉDITOS testando os conceitos ensinados no texto (se o PDF trouxer questões de exercício, não copie literalmente).
+- Misture itens verdadeiros (true) e falsos (false) de forma equilibrada, com pegadinhas realistas do Cebraspe (inversão de regra/exceção, troca de prazos, generalizações indevidas).
+- ${instrucaoDif}
+- Se o PDF trouxer alguma norma claramente revogada ou desatualizada frente à legislação vigente, alerte no comentário e baseie o gabarito na norma vigente.
+- No campo "referencia_legal", informe artigo/lei/súmula citado na aula ou "Material da aula".
+
+Retorne EXCLUSIVAMENTE um objeto JSON válido (sem texto antes ou depois) com exatamente estas chaves:
+- "questoes": array com exatamente ${qtd} objetos, cada um contendo:
+  - "enunciado": string (afirmativa clara e autossuficiente para julgar Certo ou Errado)
+  - "gabarito": boolean (true para CERTO, false para ERRADO)
+  - "dificuldade": "facil" | "media" | "dificil"
+  - "comentario": string (explicação objetiva justificando o gabarito com base na aula)
+  - "referencia_legal": string
+${instrucaoResumo}
+
+=== TEXTO EXTRAÍDO DO PDF ===
+${textoLimpo}
+=== FIM DO TEXTO ===`;
+
+    payload = {
+      systemInstruction: { parts: [{ text: baseSystem }] },
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: 'application/json' }
+    };
   } else {
     return res.status(400).json({ error: 'Ação inválida.' });
   }
@@ -158,8 +226,34 @@ Retorne EXCLUSIVAMENTE um objeto JSON válido com exatamente estas chaves:
 
     if (expectJson) {
       const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
-      const parsed = JSON.parse(cleaned);
-      return res.status(200).json(action === 'gerar_questoes' ? { questoes: parsed } : parsed);
+      let parsed;
+      try {
+        parsed = JSON.parse(cleaned);
+      } catch {
+        return res.status(502).json({
+          error: 'A resposta da IA veio incompleta ou fora do formato. Tente reduzir a quantidade de questões ou o intervalo de páginas.'
+        });
+      }
+      if (action === 'gerar_questoes') {
+        return res.status(200).json({ questoes: parsed });
+      }
+      if (action === 'gerar_do_pdf') {
+        const lista = Array.isArray(parsed?.questoes) ? parsed.questoes : [];
+        const questoesNorm = lista.map((q) => ({
+          enunciado: String(q?.enunciado || '').trim(),
+          gabarito: Boolean(q?.gabarito),
+          dificuldade: ['facil', 'media', 'dificil'].includes(q?.dificuldade) ? q.dificuldade : 'media',
+          comentario: String(q?.comentario || '').trim(),
+          referencia_legal: String(q?.referencia_legal || 'Material da aula').trim()
+        })).filter((q) => q.enunciado);
+        const resumoNorm = parsed?.resumo && parsed.resumo.conteudo_md ? {
+          conteudo_md: String(parsed.resumo.conteudo_md).trim(),
+          pontos_chave: Array.isArray(parsed.resumo.pontos_chave) ? parsed.resumo.pontos_chave.map((p) => String(p).trim()).filter(Boolean) : [],
+          nota_atualizacao: parsed.resumo.nota_atualizacao ? String(parsed.resumo.nota_atualizacao).trim() : null
+        } : null;
+        return res.status(200).json({ questoes: questoesNorm, resumo: resumoNorm });
+      }
+      return res.status(200).json(parsed);
     }
 
     return res.status(200).json({ texto: rawText });
