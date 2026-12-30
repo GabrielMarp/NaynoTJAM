@@ -16,6 +16,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -58,28 +59,32 @@
 
     <!-- HEADER -->
     <header class="sticky top-0 z-30 bg-bordo text-white shadow-md">
-      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 shrink-0 rounded-xl bg-bordo-dark border border-dourado/50 text-dourado flex items-center justify-center">
-            <i data-lucide="scale" class="w-5 h-5"></i>
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-bordo-dark border border-dourado/50 text-dourado flex items-center justify-center">
+            <i data-lucide="scale" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           </div>
           <div class="truncate">
-            <h1 class="font-bold text-sm sm:text-base leading-tight truncate">Nay no TJAM</h1>
-            <p id="header-greeting" class="text-[11px] text-dourado-light leading-tight truncate">Olá, Nayara • Rumo à posse</p>
+            <h1 class="font-bold text-xs sm:text-base leading-tight truncate">Nay no TJAM</h1>
+            <p id="header-greeting" class="text-[10px] sm:text-[11px] text-dourado-light leading-tight truncate">Olá, Nayara • Rumo à posse</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <!-- Seletor de Trilha -->
           <div class="flex bg-bordo-dark rounded-lg p-0.5 text-[10px] sm:text-[11px] font-semibold border border-dourado/30">
-            <button id="trilha-analista" onclick="setTrilha('analista')" class="px-2 sm:px-2.5 py-1 rounded-md transition">Analista</button>
-            <button id="trilha-assistente" onclick="setTrilha('assistente')" class="px-2 sm:px-2.5 py-1 rounded-md transition">Assistente</button>
+            <button id="trilha-analista" onclick="setTrilha('analista')" class="px-1.5 sm:px-2.5 py-1 rounded-md transition">Analista</button>
+            <button id="trilha-assistente" onclick="setTrilha('assistente')" class="px-1.5 sm:px-2.5 py-1 rounded-md transition">Assistente</button>
           </div>
-          <!-- Botão Tutor IA -->
-          <button onclick="abrirTutorIA()" title="Abrir Tutor IA" class="px-2.5 py-1.5 rounded-lg bg-dourado text-bordo-dark hover:bg-dourado-light font-bold text-[11px] flex items-center gap-1 transition shadow-sm">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>IA</span>
+          <!-- Botão Subir PDF da Aula -->
+          <button onclick="abrirModalPDF()" title="Subir PDF da aula" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-bordo-dark text-white hover:bg-bordo-light font-bold text-[11px] flex items-center gap-1 transition border border-dourado/40 shadow-sm">
+            <i data-lucide="file-up" class="w-3.5 h-3.5 text-dourado-light"></i><span class="hidden min-[380px]:inline">PDF</span>
           </button>
-          <button onclick="toggleDark()" title="Alternar tema" class="p-2 rounded-lg hover:bg-bordo-light transition">
+          <!-- Botão Tutor IA -->
+          <button onclick="abrirTutorIA()" title="Abrir Tutor IA" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-dourado text-bordo-dark hover:bg-dourado-light font-bold text-[11px] flex items-center gap-1 transition shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span class="hidden min-[380px]:inline">IA</span>
+          </button>
+          <button onclick="toggleDark()" title="Alternar tema" class="p-1.5 sm:p-2 rounded-lg hover:bg-bordo-light transition">
             <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           </button>
@@ -149,12 +154,18 @@
 
       <!-- TREINO LIVRE -->
       <section id="view-treino" class="view hidden space-y-4">
-        <div class="bg-white dark:bg-stone-900 rounded-2xl p-4 border border-stone-200 dark:border-stone-800 flex flex-wrap gap-3 items-end">
-          <div class="flex-1 min-w-[160px]">
+        <div class="bg-white dark:bg-stone-900 rounded-2xl p-4 border border-stone-200 dark:border-stone-800 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-4">
             <label class="block text-[11px] font-semibold text-stone-500 mb-1">Matéria</label>
-            <select id="treino-materia" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm"></select>
+            <select id="treino-materia" onchange="atualizarSelectTopicoTreino()" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm"></select>
           </div>
-          <div class="w-36">
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Aula / Tópico</label>
+            <select id="treino-topico" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm">
+              <option value="">Todos os tópicos / aulas</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-semibold text-stone-500 mb-1">Dificuldade</label>
             <select id="treino-dif" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm">
               <option value="">Todas</option>
@@ -163,7 +174,9 @@
               <option value="dificil">Difícil</option>
             </select>
           </div>
-          <button onclick="iniciarTreino()" class="px-5 py-2.5 rounded-xl bg-bordo hover:bg-bordo-light text-white text-sm font-semibold">Carregar</button>
+          <div class="sm:col-span-2">
+            <button onclick="iniciarTreino()" class="w-full px-4 py-2.5 rounded-xl bg-bordo hover:bg-bordo-light text-white text-sm font-semibold">Carregar</button>
+          </div>
         </div>
 
         <div id="treino-area"></div>
@@ -314,6 +327,9 @@
           <button onclick="perguntarSobreResumo()" class="px-3 py-2 rounded-xl bg-bordo/10 text-bordo dark:bg-dourado/20 dark:text-dourado text-xs font-bold flex items-center gap-1 hover:opacity-80">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Dúvida
           </button>
+          <button onclick="treinarSobreResumo()" class="px-3 py-2 rounded-xl bg-stone-200 dark:bg-stone-800 text-xs font-semibold flex items-center gap-1 hover:opacity-80">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>Treinar
+          </button>
         </div>
         <button onclick="addRevisao()" class="px-3.5 py-2 rounded-xl bg-dourado text-bordo-dark text-xs font-bold">+1 Revisão (<span id="mr-rev">0</span>)</button>
       </div>
@@ -355,6 +371,176 @@
     </div>
   </div>
 
+  <!-- MODAL PDF DA AULA -->
+  <div id="modal-pdf" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-stone-900 w-full max-w-3xl max-h-[92vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-dourado/30">
+      <div class="px-4 sm:px-5 py-3.5 bg-bordo text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-dourado text-bordo-dark flex items-center justify-center">
+            <i data-lucide="file-up" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base leading-tight">Gerar Questões do PDF da Aula</h3>
+            <p class="text-[10px] sm:text-[11px] text-dourado-light leading-tight">Leitura no navegador • Questões inéditas Cebraspe</p>
+          </div>
+        </div>
+        <button onclick="fecharModalPDF()" class="p-1.5 rounded-lg hover:bg-bordo-light"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- ETAPA 1: CONFIGURAÇÃO -->
+      <div id="pdf-step-config" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <!-- Dropzone -->
+        <label id="pdf-dropzone" for="pdf-file" class="block border-2 border-dashed border-stone-300 dark:border-stone-700 hover:border-dourado rounded-2xl p-5 text-center cursor-pointer transition bg-creme/60 dark:bg-stone-950/60">
+          <input id="pdf-file" type="file" accept=".pdf,application/pdf" onchange="carregarArquivoPDF(this.files[0])" class="hidden" />
+          <div id="pdf-empty-state" class="space-y-1.5">
+            <div class="w-11 h-11 mx-auto rounded-xl bg-bordo/10 dark:bg-dourado/20 text-bordo dark:text-dourado flex items-center justify-center">
+              <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold">Toque para escolher ou arraste o PDF da aula</p>
+            <p class="text-[11px] text-stone-500">Funciona com PDFs digitais (texto selecionável), mesmo arquivos grandes.</p>
+          </div>
+          <div id="pdf-loaded-state" class="hidden items-center justify-between gap-3 text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <p id="pdf-file-name" class="text-sm font-bold truncate"></p>
+                <p id="pdf-file-meta" class="text-xs text-stone-500"></p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-bordo dark:text-dourado shrink-0 hover:underline">Trocar</span>
+          </div>
+        </label>
+
+        <!-- Intervalo de páginas -->
+        <div id="pdf-range-box" class="hidden bg-stone-50 dark:bg-stone-800/50 border border-stone-200 dark:border-stone-800 rounded-xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-bold">Intervalo de páginas para ler</p>
+            <button type="button" onclick="selecionarTodasPaginasPDF()" class="text-[11px] font-semibold text-bordo dark:text-dourado hover:underline">Usar todas (<span id="pdf-total-pags">0</span>)</button>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <label class="text-stone-500">De</label>
+            <input id="pdf-pag-ini" type="number" min="1" value="1" class="w-20 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-2.5 py-1.5 text-sm font-semibold" />
+            <label class="text-stone-500">até</label>
+            <input id="pdf-pag-fim" type="number" min="1" value="1" class="w-20 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-2.5 py-1.5 text-sm font-semibold" />
+          </div>
+          <p id="pdf-range-hint" class="hidden text-[11px] text-amber-600 dark:text-amber-400"></p>
+        </div>
+
+        <!-- Matéria e Aula/Tópico -->
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Matéria</label>
+            <select id="pdf-materia" onchange="atualizarOpcoesPDFMateria()" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Vincular à aula / tópico</label>
+            <select id="pdf-topico-modo" onchange="atualizarModoTopicoPDF()" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm"></select>
+          </div>
+        </div>
+
+        <div id="pdf-titulo-wrap">
+          <label class="block text-[11px] font-semibold text-stone-500 mb-1">Nome da nova aula / tópico</label>
+          <input id="pdf-titulo" type="text" placeholder="Ex: Aula 03 — Poderes Administrativos" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
+        </div>
+
+        <!-- Configurações das questões -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Qtd. de questões</label>
+            <input id="pdf-qtd" type="number" min="1" max="15" value="10" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-500 mb-1">Dificuldade</label>
+            <select id="pdf-dif" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm">
+              <option value="mista" selected>Misturada</option>
+              <option value="facil">Fácil</option>
+              <option value="media">Média</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1 flex items-center gap-4 py-2 text-xs font-semibold">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="pdf-trilha-an" type="checkbox" checked /> Analista</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="pdf-trilha-as" type="checkbox" checked /> Assistente</label>
+          </div>
+        </div>
+
+        <!-- Opção gerar resumo -->
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-dourado/10 border border-dourado/30 cursor-pointer">
+          <input id="pdf-gerar-resumo" type="checkbox" onchange="atualizarAvisoResumoPDF()" class="mt-0.5" />
+          <div class="text-xs">
+            <p class="font-bold text-bordo dark:text-dourado">Gerar também o resumo da aula</p>
+            <p class="text-stone-600 dark:text-stone-400">Cria resumo em tópicos e pontos-chave para revisão rápida na aba Resumos.</p>
+            <p id="pdf-resumo-aviso" class="hidden text-amber-600 dark:text-amber-400 font-medium mt-1">Este tópico já possui um resumo — ao salvar, o novo resumo substituirá o anterior.</p>
+          </div>
+        </label>
+
+        <!-- Progresso -->
+        <div id="pdf-progress" class="hidden rounded-xl p-3.5 bg-stone-100 dark:bg-stone-800 space-y-2">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span id="pdf-progress-text">Preparando...</span>
+            <span id="pdf-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-2 bg-stone-200 dark:bg-stone-700 rounded-full overflow-hidden">
+            <div id="pdf-progress-bar" class="h-full bg-bordo dark:bg-dourado rounded-full transition-all" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: REVISÃO -->
+      <div id="pdf-step-revisao" class="hidden flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-creme/50 dark:bg-stone-950/50">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-stone-900 rounded-xl p-3 border border-stone-200 dark:border-stone-800">
+          <p id="pdf-rev-status" class="text-xs font-bold text-bordo dark:text-dourado"></p>
+          <div class="flex gap-3 text-xs font-semibold">
+            <button type="button" onclick="marcarTodasPDF(true)" class="text-emerald-600 dark:text-emerald-400 hover:underline">Marcar todas</button>
+            <button type="button" onclick="marcarTodasPDF(false)" class="text-stone-500 hover:underline">Desmarcar</button>
+          </div>
+        </div>
+
+        <!-- Revisão do resumo (quando gerado) -->
+        <details id="pdf-rev-resumo-box" open class="hidden bg-white dark:bg-stone-900 rounded-2xl border border-dourado/40 overflow-hidden">
+          <summary class="px-4 py-3 cursor-pointer flex items-center justify-between list-none bg-dourado/10">
+            <label onclick="event.stopPropagation()" class="flex items-center gap-2 text-xs font-bold text-bordo dark:text-dourado cursor-pointer">
+              <input id="pdf-rev-salvar-resumo" type="checkbox" checked />
+              Resumo gerado pela IA (clique para expandir/recolher)
+            </label>
+            <button type="button" onclick="event.preventDefault(); event.stopPropagation(); alternarPreviewResumoPDF()" id="pdf-rev-preview-btn" class="text-[11px] font-semibold text-bordo dark:text-dourado hover:underline">Pré-visualizar</button>
+          </summary>
+          <div class="p-4 space-y-2.5 text-xs">
+            <input id="pdf-rev-resumo-nota" type="text" placeholder="Nota de atualização legislativa (opcional)" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-1.5 text-xs" />
+            <textarea id="pdf-rev-resumo-md" rows="7" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-xs font-mono"></textarea>
+            <div id="pdf-rev-resumo-preview" class="hidden prose text-xs p-3 rounded-lg bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 max-h-64 overflow-y-auto"></div>
+            <div>
+              <label class="block text-[11px] font-semibold text-stone-500 mb-1">Pontos-chave (um por linha)</label>
+              <textarea id="pdf-rev-resumo-pontos" rows="3" class="w-full rounded-lg border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-1.5 text-xs"></textarea>
+            </div>
+          </div>
+        </details>
+
+        <!-- Lista de questões geradas -->
+        <div id="pdf-rev-lista" class="space-y-3"></div>
+      </div>
+
+      <!-- FOOTER ETAPA 1 -->
+      <div id="pdf-footer-config" class="px-4 sm:px-5 py-3 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 flex items-center justify-between gap-2">
+        <button type="button" onclick="resetarModalPDF()" class="px-3 py-2 rounded-xl text-xs font-semibold text-stone-500 hover:bg-stone-200 dark:hover:bg-stone-800">Limpar</button>
+        <button id="btn-pdf-gerar" type="button" onclick="processarEGerarPDF()" class="px-5 py-2.5 rounded-xl bg-bordo hover:bg-bordo-light text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 disabled:opacity-50">
+          <i data-lucide="sparkles" class="w-4 h-4 text-dourado-light"></i>Gerar questões com IA
+        </button>
+      </div>
+
+      <!-- FOOTER ETAPA 2 -->
+      <div id="pdf-footer-revisao" class="hidden px-4 sm:px-5 py-3 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="voltarConfigPDF()" class="px-3.5 py-2 rounded-xl bg-stone-200 dark:bg-stone-800 text-xs font-semibold">← Voltar</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-pdf-salvar" type="button" onclick="salvarConteudoPDF(false)" class="px-3.5 py-2 rounded-xl border border-bordo text-bordo dark:border-dourado dark:text-dourado text-xs font-bold hover:bg-bordo/10 disabled:opacity-50">Apenas salvar</button>
+          <button id="btn-pdf-salvar-treinar" type="button" onclick="salvarConteudoPDF(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-50">Salvar e treinar agora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // CONFIGURAÇÃO SUPABASE (NAY NO TJAM — ACESSO DIRETO)
@@ -387,8 +573,22 @@
       iaHistorico: [],
       iaContexto: null,
       iaContextoLabel: null,
-      iaOcupada: false
+      iaOcupada: false,
+      pdf: {
+        doc: null,
+        nome: '',
+        tamanho: 0,
+        totalPaginas: 0,
+        ocupado: false,
+        questoes: [],
+        resumo: null,
+        previewAtivo: false
+      }
     };
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
     // TEMA
     if (localStorage.getItem('nay_dark') === '1') document.documentElement.classList.add('dark');
@@ -476,18 +676,45 @@
 
     function atualizarBotoesTrilha() {
       const an = state.trilha === 'analista';
-      document.getElementById('trilha-analista').className = `px-2 sm:px-2.5 py-1 rounded-md transition ${an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
-      document.getElementById('trilha-assistente').className = `px-2 sm:px-2.5 py-1 rounded-md transition ${!an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
+      document.getElementById('trilha-analista').className = `px-1.5 sm:px-2.5 py-1 rounded-md transition ${an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
+      document.getElementById('trilha-assistente').className = `px-1.5 sm:px-2.5 py-1 rounded-md transition ${!an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
     }
 
     function popularSelects() {
       const mats = materiasDaTrilha();
       const opts = '<option value="">Todas as matérias</option>' + mats.map(m => `<option value="${m.id}">${m.nome}</option>`).join('');
-      document.getElementById('treino-materia').innerHTML = opts;
+      const treinoMatEl = document.getElementById('treino-materia');
+      const prevTreinoMat = treinoMatEl.value;
+      treinoMatEl.innerHTML = opts;
+      if (mats.some(m => m.id === prevTreinoMat)) treinoMatEl.value = prevTreinoMat;
+      atualizarSelectTopicoTreino();
+
       document.getElementById('sim-materia').innerHTML = opts;
       const allOpts = state.materias.map(m => `<option value="${m.id}">${m.sigla} — ${m.nome}</option>`).join('');
       document.getElementById('adm-materia').innerHTML = allOpts;
       document.getElementById('adm-ia-q-materia').innerHTML = allOpts;
+      const pdfMatEl = document.getElementById('pdf-materia');
+      if (pdfMatEl) {
+        const prevPdfMat = pdfMatEl.value;
+        pdfMatEl.innerHTML = allOpts;
+        if (state.materias.some(m => m.id === prevPdfMat)) pdfMatEl.value = prevPdfMat;
+        atualizarOpcoesPDFMateria();
+      }
+    }
+
+    function atualizarSelectTopicoTreino() {
+      const matId = document.getElementById('treino-materia').value;
+      const sel = document.getElementById('treino-topico');
+      if (!sel) return;
+      const prev = sel.value;
+      const mapaSigla = {};
+      state.materias.forEach(m => mapaSigla[m.id] = m.sigla);
+      const tops = state.topicos.filter(t => t.trilhas.includes(state.trilha) && (!matId || t.materia_id === matId));
+      sel.innerHTML = '<option value="">Todos os tópicos / aulas</option>' + tops.map(t => {
+        const prefix = matId ? '' : `[${mapaSigla[t.materia_id] || ''}] `;
+        return `<option value="${t.id}">${escapeHtml(prefix + t.titulo)}</option>`;
+      }).join('');
+      if (tops.some(t => t.id === prev)) sel.value = prev;
     }
 
     // NAVEGAÇÃO
@@ -675,12 +902,26 @@
       abrirTutorIA(ctx, `Resumo: ${state.topicoAberto.titulo}`);
     }
 
+    function treinarSobreResumo() {
+      if (!state.topicoAberto) return;
+      const top = state.topicoAberto;
+      fecharModalResumo();
+      navigate('treino');
+      document.getElementById('treino-materia').value = top.materia_id;
+      atualizarSelectTopicoTreino();
+      document.getElementById('treino-topico').value = top.id;
+      document.getElementById('treino-dif').value = '';
+      iniciarTreino();
+    }
+
     // TREINO LIVRE
     async function iniciarTreino() {
       const matId = document.getElementById('treino-materia').value;
+      const topId = document.getElementById('treino-topico').value;
       const dif = document.getElementById('treino-dif').value;
-      let q = sb.from('questoes').select('*, materias(nome, tipo)').eq('ativo', true).contains('trilhas', [state.trilha]);
+      let q = sb.from('questoes').select('*, materias(nome, tipo), topicos(titulo)').eq('ativo', true).contains('trilhas', [state.trilha]);
       if (matId) q = q.eq('materia_id', matId);
+      if (topId) q = q.eq('topico_id', topId);
       if (dif) q = q.eq('dificuldade', dif);
       const { data, error } = await q.limit(50);
       if (error) return toast(error.message, 'err');
@@ -698,7 +939,10 @@
       document.getElementById('treino-area').innerHTML = `
         <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 sm:p-6 border border-stone-200 dark:border-stone-800 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-bold text-bordo dark:text-dourado">${q.materias?.nome} • ${q.banca} (${q.ano})</span>
+            <div class="space-y-0.5">
+              <span class="font-bold text-bordo dark:text-dourado block">${q.materias?.nome} • ${q.banca} (${q.ano})</span>
+              ${q.topicos?.titulo ? `<span class="text-[11px] text-stone-500 dark:text-stone-400">Aula: ${escapeHtml(q.topicos.titulo)}</span>` : ''}
+            </div>
             <span class="text-stone-400">Questão ${state.treinoIdx + 1} de ${state.treinoLista.length}</span>
           </div>
           <p class="text-sm sm:text-base leading-relaxed">${q.enunciado}</p>
@@ -1218,6 +1462,7 @@
           if (!mapa[q.sigla]) throw new Error(`Sigla inválida: ${q.sigla}`);
           return {
             materia_id: mapa[q.sigla],
+            topico_id: q.topico_id || null,
             trilhas: q.trilhas || ['analista', 'assistente'],
             banca: q.banca || 'Cebraspe',
             ano: q.ano || 2026,
@@ -1236,6 +1481,477 @@
         toast('Erro no JSON: ' + err.message, 'err');
       }
     }
+
+    // =========================================================================
+    // PDF DA AULA -> QUESTÕES E RESUMO COM IA
+    // =========================================================================
+    function abrirModalPDF() {
+      if (state.materias.length && !document.getElementById('pdf-materia').options.length) {
+        popularSelects();
+      }
+      atualizarOpcoesPDFMateria();
+      document.getElementById('modal-pdf').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function fecharModalPDF() {
+      if (state.pdf.ocupado) return toast('Aguarde o processamento terminar.', 'err');
+      document.getElementById('modal-pdf').classList.add('hidden');
+    }
+
+    function resetarModalPDF() {
+      if (state.pdf.ocupado) return;
+      if (state.pdf.doc && state.pdf.doc.destroy) {
+        try { state.pdf.doc.destroy(); } catch {}
+      }
+      state.pdf = { doc: null, nome: '', tamanho: 0, totalPaginas: 0, ocupado: false, questoes: [], resumo: null, previewAtivo: false };
+      document.getElementById('pdf-file').value = '';
+      document.getElementById('pdf-empty-state').classList.remove('hidden');
+      document.getElementById('pdf-loaded-state').classList.add('hidden');
+      document.getElementById('pdf-loaded-state').classList.remove('flex');
+      document.getElementById('pdf-range-box').classList.add('hidden');
+      document.getElementById('pdf-range-hint').classList.add('hidden');
+      document.getElementById('pdf-titulo').value = '';
+      document.getElementById('pdf-gerar-resumo').checked = false;
+      document.getElementById('pdf-progress').classList.add('hidden');
+      document.getElementById('pdf-topico-modo').value = '__novo__';
+      atualizarModoTopicoPDF();
+      voltarConfigPDF();
+      lucide.createIcons();
+    }
+
+    function voltarConfigPDF() {
+      document.getElementById('pdf-step-revisao').classList.add('hidden');
+      document.getElementById('pdf-footer-revisao').classList.add('hidden');
+      document.getElementById('pdf-step-config').classList.remove('hidden');
+      document.getElementById('pdf-footer-config').classList.remove('hidden');
+    }
+
+    function atualizarOpcoesPDFMateria() {
+      const matId = document.getElementById('pdf-materia')?.value;
+      const mat = state.materias.find(m => m.id === matId);
+      if (mat) {
+        document.getElementById('pdf-trilha-an').checked = mat.trilhas.includes('analista');
+        document.getElementById('pdf-trilha-as').checked = mat.trilhas.includes('assistente');
+      }
+      const sel = document.getElementById('pdf-topico-modo');
+      if (!sel) return;
+      const prev = sel.value;
+      const tops = state.topicos.filter(t => t.materia_id === matId);
+      sel.innerHTML = '<option value="__novo__">+ Criar nova aula / tópico</option>' +
+        tops.map(t => `<option value="${t.id}">${escapeHtml(t.titulo)}</option>`).join('');
+      if (prev && tops.some(t => t.id === prev)) sel.value = prev;
+      else sel.value = '__novo__';
+      atualizarModoTopicoPDF();
+    }
+
+    function atualizarModoTopicoPDF() {
+      const modo = document.getElementById('pdf-topico-modo').value;
+      document.getElementById('pdf-titulo-wrap').classList.toggle('hidden', modo !== '__novo__');
+      atualizarAvisoResumoPDF();
+    }
+
+    function atualizarAvisoResumoPDF() {
+      const modo = document.getElementById('pdf-topico-modo').value;
+      const gerar = document.getElementById('pdf-gerar-resumo').checked;
+      const jaTem = modo !== '__novo__' && state.resumos.some(r => r.topico_id === modo);
+      document.getElementById('pdf-resumo-aviso').classList.toggle('hidden', !(gerar && jaTem));
+    }
+
+    function selecionarTodasPaginasPDF() {
+      if (!state.pdf.totalPaginas) return;
+      document.getElementById('pdf-pag-ini').value = 1;
+      document.getElementById('pdf-pag-fim').value = state.pdf.totalPaginas;
+    }
+
+    async function carregarArquivoPDF(file) {
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+        return toast('Selecione um arquivo no formato PDF.', 'err');
+      }
+      if (!window.pdfjsLib) {
+        return toast('Leitor de PDF não carregou. Recarregue a página e tente novamente.', 'err');
+      }
+      try {
+        setProgressoPDF(true, 'Abrindo PDF...', 15);
+        const buffer = await file.arrayBuffer();
+        let doc;
+        try {
+          doc = await window.pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
+        } catch {
+          doc = await window.pdfjsLib.getDocument({ data: buffer.slice(0), disableWorker: true }).promise;
+        }
+        if (state.pdf.doc && state.pdf.doc.destroy) {
+          try { state.pdf.doc.destroy(); } catch {}
+        }
+        state.pdf.doc = doc;
+        state.pdf.nome = file.name;
+        state.pdf.tamanho = file.size;
+        state.pdf.totalPaginas = doc.numPages;
+
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        document.getElementById('pdf-file-name').textContent = file.name;
+        document.getElementById('pdf-file-meta').textContent = `${doc.numPages} ${doc.numPages === 1 ? 'página' : 'páginas'} • ${mb} MB`;
+        document.getElementById('pdf-empty-state').classList.add('hidden');
+        document.getElementById('pdf-loaded-state').classList.remove('hidden');
+        document.getElementById('pdf-loaded-state').classList.add('flex');
+
+        document.getElementById('pdf-total-pags').textContent = doc.numPages;
+        const iniEl = document.getElementById('pdf-pag-ini');
+        const fimEl = document.getElementById('pdf-pag-fim');
+        iniEl.max = doc.numPages;
+        fimEl.max = doc.numPages;
+        iniEl.value = 1;
+        const padraoFim = doc.numPages > 50 ? 40 : doc.numPages;
+        fimEl.value = padraoFim;
+        document.getElementById('pdf-range-box').classList.remove('hidden');
+
+        const hint = document.getElementById('pdf-range-hint');
+        if (doc.numPages > 50) {
+          hint.textContent = `PDF longo (${doc.numPages} págs.). Sugerido 1 a ${padraoFim} para manter a precisão da IA — você pode ajustar ou processar em partes.`;
+          hint.classList.remove('hidden');
+        } else {
+          hint.classList.add('hidden');
+        }
+
+        const tituloEl = document.getElementById('pdf-titulo');
+        if (!tituloEl.value.trim()) {
+          tituloEl.value = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        lucide.createIcons();
+      } catch (err) {
+        toast('Não foi possível abrir o PDF: ' + err.message, 'err');
+      } finally {
+        setProgressoPDF(false);
+      }
+    }
+
+    function setProgressoPDF(ativo, texto = '', pct = 0) {
+      const box = document.getElementById('pdf-progress');
+      box.classList.toggle('hidden', !ativo);
+      if (ativo) {
+        document.getElementById('pdf-progress-text').textContent = texto;
+        document.getElementById('pdf-progress-pct').textContent = `${Math.round(pct)}%`;
+        document.getElementById('pdf-progress-bar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }
+    }
+
+    async function extrairTextoPDF(doc, ini, fim) {
+      const partes = [];
+      const total = fim - ini + 1;
+      for (let p = ini; p <= fim; p++) {
+        const pct = 5 + ((p - ini + 1) / total) * 50;
+        setProgressoPDF(true, `Extraindo texto: página ${p} de ${fim}...`, pct);
+        const page = await doc.getPage(p);
+        const content = await page.getTextContent();
+        let txt = '';
+        for (const item of content.items) {
+          txt += item.str + (item.hasEOL ? '\n' : ' ');
+        }
+        const limpo = txt.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+        if (limpo) partes.push(`[Página ${p}]\n${limpo}`);
+      }
+      return partes.join('\n\n');
+    }
+
+    async function processarEGerarPDF() {
+      if (state.pdf.ocupado) return;
+      if (!state.pdf.doc) return toast('Escolha um arquivo PDF primeiro.', 'err');
+
+      const ini = Number(document.getElementById('pdf-pag-ini').value);
+      const fim = Number(document.getElementById('pdf-pag-fim').value);
+      if (!ini || !fim || ini < 1 || fim > state.pdf.totalPaginas || ini > fim) {
+        return toast(`Intervalo inválido. Use páginas entre 1 e ${state.pdf.totalPaginas}.`, 'err');
+      }
+
+      const matId = document.getElementById('pdf-materia').value;
+      const mat = state.materias.find(m => m.id === matId);
+      const modo = document.getElementById('pdf-topico-modo').value;
+      let titulo = document.getElementById('pdf-titulo').value.trim();
+      if (modo !== '__novo__') {
+        const top = state.topicos.find(t => t.id === modo);
+        titulo = top ? top.titulo : titulo;
+      }
+      if (!titulo) return toast('Informe o nome da aula / tópico.', 'err');
+
+      const trilhas = [];
+      if (document.getElementById('pdf-trilha-an').checked) trilhas.push('analista');
+      if (document.getElementById('pdf-trilha-as').checked) trilhas.push('assistente');
+      if (!trilhas.length) return toast('Selecione ao menos uma trilha.', 'err');
+
+      const quantidade = Math.max(1, Math.min(15, Number(document.getElementById('pdf-qtd').value) || 10));
+      const dificuldade = document.getElementById('pdf-dif').value;
+      const gerarResumo = document.getElementById('pdf-gerar-resumo').checked;
+
+      state.pdf.ocupado = true;
+      const btn = document.getElementById('btn-pdf-gerar');
+      btn.disabled = true;
+
+      try {
+        let texto = await extrairTextoPDF(state.pdf.doc, ini, fim);
+        if (texto.trim().length < 150) {
+          throw new Error('Pouco ou nenhum texto encontrado nesse intervalo. Se o PDF for escaneado (imagem), ele precisa de OCR antes de subir.');
+        }
+
+        const MAX_CHARS = 90000;
+        let truncado = false;
+        if (texto.length > MAX_CHARS) {
+          texto = texto.slice(0, MAX_CHARS);
+          truncado = true;
+        }
+
+        setProgressoPDF(true, gerarResumo ? 'IA gerando questões e resumo da aula...' : 'IA gerando questões inéditas...', 75);
+
+        const res = await chamarIA({
+          action: 'gerar_do_pdf',
+          texto,
+          sigla: mat.sigla,
+          materia: mat.nome,
+          titulo,
+          quantidade,
+          dificuldade,
+          trilhas,
+          gerarResumo,
+          paginas: `${ini} a ${fim}`
+        });
+
+        if (!res.questoes || !res.questoes.length) {
+          throw new Error('A IA não retornou questões válidas. Tente novamente ou reduza a quantidade.');
+        }
+
+        setProgressoPDF(true, 'Pronto! Abrindo revisão...', 100);
+        state.pdf.questoes = res.questoes.map(q => ({ ...q, selecionada: true }));
+        state.pdf.resumo = res.resumo || null;
+        state.pdf.previewAtivo = false;
+
+        if (truncado) {
+          toast('Trecho muito extenso: a IA usou os primeiros 90 mil caracteres. Você pode processar o restante depois.');
+        }
+        abrirRevisaoPDF();
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        state.pdf.ocupado = false;
+        btn.disabled = false;
+        setProgressoPDF(false);
+      }
+    }
+
+    function abrirRevisaoPDF() {
+      const rBox = document.getElementById('pdf-rev-resumo-box');
+      if (state.pdf.resumo) {
+        document.getElementById('pdf-rev-salvar-resumo').checked = true;
+        document.getElementById('pdf-rev-resumo-nota').value = state.pdf.resumo.nota_atualizacao || '';
+        document.getElementById('pdf-rev-resumo-md').value = state.pdf.resumo.conteudo_md || '';
+        document.getElementById('pdf-rev-resumo-pontos').value = (state.pdf.resumo.pontos_chave || []).join('\n');
+        document.getElementById('pdf-rev-resumo-md').classList.remove('hidden');
+        document.getElementById('pdf-rev-resumo-preview').classList.add('hidden');
+        document.getElementById('pdf-rev-preview-btn').textContent = 'Pré-visualizar';
+        rBox.classList.remove('hidden');
+      } else {
+        rBox.classList.add('hidden');
+      }
+
+      renderRevisaoQuestoesPDF();
+      document.getElementById('pdf-step-config').classList.add('hidden');
+      document.getElementById('pdf-footer-config').classList.add('hidden');
+      document.getElementById('pdf-step-revisao').classList.remove('hidden');
+      document.getElementById('pdf-footer-revisao').classList.remove('hidden');
+      document.getElementById('pdf-step-revisao').scrollTop = 0;
+      lucide.createIcons();
+    }
+
+    function alternarPreviewResumoPDF() {
+      state.pdf.previewAtivo = !state.pdf.previewAtivo;
+      const ta = document.getElementById('pdf-rev-resumo-md');
+      const prev = document.getElementById('pdf-rev-resumo-preview');
+      const btn = document.getElementById('pdf-rev-preview-btn');
+      if (state.pdf.previewAtivo) {
+        prev.innerHTML = marked.parse(ta.value || '');
+        ta.classList.add('hidden');
+        prev.classList.remove('hidden');
+        btn.textContent = 'Editar Markdown';
+      } else {
+        prev.classList.add('hidden');
+        ta.classList.remove('hidden');
+        btn.textContent = 'Pré-visualizar';
+      }
+    }
+
+    function renderRevisaoQuestoesPDF() {
+      const lista = state.pdf.questoes;
+      const selCount = lista.filter(q => q.selecionada).length;
+      document.getElementById('pdf-rev-status').textContent = `${selCount} de ${lista.length} questões selecionadas para salvar`;
+
+      document.getElementById('pdf-rev-lista').innerHTML = lista.map((q, i) => `
+        <div class="bg-white dark:bg-stone-900 rounded-2xl p-4 border ${q.selecionada ? 'border-stone-200 dark:border-stone-800' : 'border-stone-200/50 dark:border-stone-800/50 opacity-50'} space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="flex items-center gap-2 font-bold text-bordo dark:text-dourado cursor-pointer">
+              <input type="checkbox" ${q.selecionada ? 'checked' : ''} onchange="toggleSelQuestaoPDF(${i}, this.checked)" />
+              Questão #${i + 1}
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setGabQuestaoPDF(${i}, true)" class="px-2.5 py-1 rounded-lg font-bold transition ${q.gabarito ? 'bg-emerald-600 text-white' : 'bg-stone-100 dark:bg-stone-800 text-stone-500'}">CERTO</button>
+              <button type="button" onclick="setGabQuestaoPDF(${i}, false)" class="px-2.5 py-1 rounded-lg font-bold transition ${!q.gabarito ? 'bg-rose-600 text-white' : 'bg-stone-100 dark:bg-stone-800 text-stone-500'}">ERRADO</button>
+              <select onchange="state.pdf.questoes[${i}].dificuldade = this.value" class="rounded-lg border border-stone-300 dark:border-stone-700 bg-transparent px-1.5 py-1 text-[11px]">
+                <option value="facil" ${q.dificuldade === 'facil' ? 'selected' : ''}>Fácil</option>
+                <option value="media" ${q.dificuldade === 'media' ? 'selected' : ''}>Média</option>
+                <option value="dificil" ${q.dificuldade === 'dificil' ? 'selected' : ''}>Difícil</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-stone-400 mb-0.5">Enunciado</label>
+            <textarea rows="3" oninput="state.pdf.questoes[${i}].enunciado = this.value" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-xs sm:text-sm leading-relaxed">${escapeHtml(q.enunciado)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-stone-400 mb-0.5">Comentário</label>
+            <textarea rows="2" oninput="state.pdf.questoes[${i}].comentario = this.value" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-1.5 text-xs leading-relaxed">${escapeHtml(q.comentario)}</textarea>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-stone-400 mb-0.5">Referência</label>
+            <input type="text" value="${escapeHtml(q.referencia_legal || '')}" oninput="state.pdf.questoes[${i}].referencia_legal = this.value" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-1.5 text-xs" />
+          </div>
+        </div>`).join('');
+    }
+
+    function toggleSelQuestaoPDF(idx, val) {
+      state.pdf.questoes[idx].selecionada = val;
+      renderRevisaoQuestoesPDF();
+    }
+
+    function setGabQuestaoPDF(idx, val) {
+      state.pdf.questoes[idx].gabarito = val;
+      renderRevisaoQuestoesPDF();
+    }
+
+    function marcarTodasPDF(val) {
+      state.pdf.questoes.forEach(q => q.selecionada = val);
+      renderRevisaoQuestoesPDF();
+    }
+
+    async function salvarConteudoPDF(irTreinar) {
+      if (state.pdf.ocupado) return;
+      const selecionadas = state.pdf.questoes.filter(q => q.selecionada && q.enunciado.trim());
+      const salvarResumo = Boolean(state.pdf.resumo) && document.getElementById('pdf-rev-salvar-resumo').checked;
+      if (!selecionadas.length && !salvarResumo) {
+        return toast('Selecione pelo menos uma questão (ou o resumo) para salvar.', 'err');
+      }
+
+      const matId = document.getElementById('pdf-materia').value;
+      const modo = document.getElementById('pdf-topico-modo').value;
+      const tituloInput = document.getElementById('pdf-titulo').value.trim();
+      const trilhas = [];
+      if (document.getElementById('pdf-trilha-an').checked) trilhas.push('analista');
+      if (document.getElementById('pdf-trilha-as').checked) trilhas.push('assistente');
+      const notaAt = salvarResumo ? (document.getElementById('pdf-rev-resumo-nota').value.trim() || null) : null;
+
+      state.pdf.ocupado = true;
+      document.getElementById('btn-pdf-salvar').disabled = true;
+      document.getElementById('btn-pdf-salvar-treinar').disabled = true;
+
+      try {
+        let topicoId = modo;
+        if (modo === '__novo__') {
+          const existente = state.topicos.find(
+            t => t.materia_id === matId && t.titulo.toLowerCase() === tituloInput.toLowerCase()
+          );
+          if (existente) {
+            topicoId = existente.id;
+          } else {
+            const { data: top, error: eTop } = await sb.from('topicos').insert({
+              materia_id: matId,
+              titulo: tituloInput,
+              trilhas,
+              nota_atualizacao: notaAt
+            }).select().single();
+            if (eTop) throw eTop;
+            topicoId = top.id;
+          }
+        } else if (notaAt) {
+          await sb.from('topicos').update({ nota_atualizacao: notaAt }).eq('id', topicoId);
+        }
+
+        if (salvarResumo) {
+          const md = document.getElementById('pdf-rev-resumo-md').value.trim();
+          const pontos = document.getElementById('pdf-rev-resumo-pontos').value
+            .split('\n').map(s => s.trim()).filter(Boolean);
+          if (md) {
+            const resExistente = state.resumos.find(r => r.topico_id === topicoId);
+            if (resExistente) {
+              const { error: eUp } = await sb.from('resumos')
+                .update({ conteudo_md: md, pontos_chave: pontos, updated_at: new Date().toISOString() })
+                .eq('id', resExistente.id);
+              if (eUp) throw eUp;
+            } else {
+              const { error: eIns } = await sb.from('resumos')
+                .insert({ topico_id: topicoId, conteudo_md: md, pontos_chave: pontos });
+              if (eIns) throw eIns;
+            }
+          }
+        }
+
+        if (selecionadas.length) {
+          const rows = selecionadas.map(q => ({
+            materia_id: matId,
+            topico_id: topicoId,
+            trilhas,
+            banca: 'Cebraspe (PDF)',
+            ano: 2026,
+            dificuldade: ['facil', 'media', 'dificil'].includes(q.dificuldade) ? q.dificuldade : 'media',
+            enunciado: q.enunciado.trim(),
+            gabarito: Boolean(q.gabarito),
+            comentario: q.comentario.trim() || 'Veja a referência da aula.',
+            referencia_legal: (q.referencia_legal || 'Material da aula').trim()
+          }));
+          const { error: eQ } = await sb.from('questoes').insert(rows);
+          if (eQ) throw eQ;
+        }
+
+        await carregarDadosBase();
+        const msg = `${selecionadas.length} questão(ões)${salvarResumo ? ' + resumo' : ''} salva(s)!`;
+        state.pdf.ocupado = false;
+        resetarModalPDF();
+        document.getElementById('modal-pdf').classList.add('hidden');
+        toast(msg);
+
+        if (irTreinar && selecionadas.length) {
+          if (!trilhas.includes(state.trilha)) {
+            await setTrilha(trilhas[0]);
+          }
+          navigate('treino');
+          document.getElementById('treino-materia').value = matId;
+          atualizarSelectTopicoTreino();
+          document.getElementById('treino-topico').value = topicoId;
+          document.getElementById('treino-dif').value = '';
+          iniciarTreino();
+        }
+      } catch (err) {
+        toast('Erro ao salvar: ' + err.message, 'err');
+      } finally {
+        state.pdf.ocupado = false;
+        document.getElementById('btn-pdf-salvar').disabled = false;
+        document.getElementById('btn-pdf-salvar-treinar').disabled = false;
+      }
+    }
+
+    // Drag and drop na área do PDF
+    (function setupPdfDropzone() {
+      const dz = document.getElementById('pdf-dropzone');
+      if (!dz) return;
+      ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
+        e.preventDefault();
+        dz.classList.add('border-dourado', 'bg-dourado/10');
+      }));
+      ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+        e.preventDefault();
+        dz.classList.remove('border-dourado', 'bg-dourado/10');
+      }));
+      dz.addEventListener('drop', e => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) carregarArquivoPDF(file);
+      });
+    })();
 
     // SERVICE WORKER
     if ('serviceWorker' in navigator) {
