@@ -109,6 +109,23 @@
 
       <!-- DASHBOARD -->
       <section id="view-dashboard" class="view space-y-5">
+        <!-- Frase Motivacional / Inspiração do Dia -->
+        <div id="dash-frase-card" class="relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-dourado/40 bg-gradient-to-br from-white via-creme to-dourado/10 dark:from-stone-900 dark:via-stone-900 dark:to-bordo-dark/40 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span id="dash-frase-icon-wrap" class="w-7 h-7 rounded-lg bg-bordo/10 dark:bg-dourado/20 text-bordo dark:text-dourado flex items-center justify-center shrink-0">
+                <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+              </span>
+              <span id="dash-frase-tag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-dourado/20 text-bordo dark:text-dourado-light">Palavra do dia</span>
+            </div>
+            <button type="button" onclick="trocarFraseHome()" title="Ver outra frase" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-stone-500 hover:text-bordo dark:text-stone-400 dark:hover:text-dourado hover:bg-bordo/5 dark:hover:bg-white/5 transition shrink-0">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Outra</span>
+            </button>
+          </div>
+          <p id="dash-frase-texto" class="mt-2.5 text-sm sm:text-[15px] leading-relaxed italic text-stone-700 dark:text-stone-200"></p>
+          <p id="dash-frase-autor" class="mt-1.5 text-xs font-semibold text-bordo dark:text-dourado-light"></p>
+        </div>
+
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-white dark:bg-stone-900 rounded-2xl p-4 border border-stone-200 dark:border-stone-800 shadow-sm">
             <p class="text-[11px] font-semibold uppercase tracking-wide text-stone-500">Aproveitamento</p>
@@ -553,6 +570,122 @@
       auth: { persistSession: false, autoRefreshToken: false }
     });
 
+    // =========================================================================
+    // FRASES MOTIVACIONAIS E CATÓLICAS
+    // =========================================================================
+    const FRASES_MOTIVACIONAIS = [
+      // Fé & Esperança (Católicas — Escrituras, Santos e Papas)
+      { texto: 'Tudo posso naquele que me fortalece.', autor: 'Filipenses 4,13', tipo: 'fe' },
+      { texto: 'Confia ao Senhor as tuas obras, e teus planos serão realizados.', autor: 'Provérbios 16,3', tipo: 'fe' },
+      { texto: 'Entrega teu caminho ao Senhor, confia nele, e ele agirá.', autor: 'Salmo 37 (36),5', tipo: 'fe' },
+      { texto: 'Esforça-te e tem bom ânimo; não temas nem te espantes, porque o Senhor, teu Deus, estará contigo por onde quer que andares.', autor: 'Josué 1,9', tipo: 'fe' },
+      { texto: 'Os que esperam no Senhor renovam as suas forças.', autor: 'Isaías 40,31', tipo: 'fe' },
+      { texto: 'Não vos inquieteis com nada! Em todas as circunstâncias apresentai a Deus as vossas preocupações, mediante a oração, as súplicas e a ação de graças.', autor: 'Filipenses 4,6', tipo: 'fe' },
+      { texto: 'Tudo o que fizerdes, fazei-o de bom coração, como para o Senhor e não para os homens.', autor: 'Colossenses 3,23', tipo: 'fe' },
+      { texto: 'Não nos cansemos de fazer o bem, porque a seu tempo colheremos, se não desfalecermos.', autor: 'Gálatas 6,9', tipo: 'fe' },
+      { texto: 'Alegres na esperança, pacientes na tribulação, perseverantes na oração.', autor: 'Romanos 12,12', tipo: 'fe' },
+      { texto: 'Sabemos que todas as coisas concorrem para o bem daqueles que amam a Deus.', autor: 'Romanos 8,28', tipo: 'fe' },
+      { texto: 'Sede firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.', autor: '1 Coríntios 15,58', tipo: 'fe' },
+      { texto: 'O Senhor é a minha força e o meu escudo; nele o meu coração confiou, e fui socorrido.', autor: 'Salmo 28 (27),7', tipo: 'fe' },
+      { texto: 'Pedi e se vos dará. Buscai e achareis. Batei e vos será aberto.', autor: 'Mateus 7,7', tipo: 'fe' },
+      { texto: 'Nada te perturbe, nada te espante; tudo passa, Deus não muda. A paciência tudo alcança.', autor: "Santa Teresa d'Ávila", tipo: 'fe' },
+      { texto: 'Dai-me, Senhor, agudeza para entender, capacidade para reter, método e faculdade para aprender.', autor: 'Oração de São Tomás de Aquino', tipo: 'fe' },
+      { texto: 'Reze, espere e não se preocupe. A preocupação é inútil. Deus é misericordioso e ouvirá a sua oração.', autor: 'São Padre Pio', tipo: 'fe' },
+      { texto: 'Alegria, estudo e piedade: eis o grande programa para te fazer feliz.', autor: 'São João Bosco', tipo: 'fe' },
+      { texto: 'Coloca um motivo sobrenatural na tua atividade profissional de cada dia, e terás santificado o trabalho.', autor: 'São Josemaria Escrivá', tipo: 'fe' },
+      { texto: 'Se fordes o que deveis ser, poreis fogo no mundo inteiro.', autor: 'Santa Catarina de Sena', tipo: 'fe' },
+      { texto: 'O mundo oferece-vos o conforto. Mas vós não fostes feitos para o conforto. Fostes feitos para a grandeza.', autor: 'Papa Bento XVI', tipo: 'fe' },
+      { texto: 'Ora et labora — reza e trabalha.', autor: 'Lema beneditino (São Bento)', tipo: 'fe' },
+      { texto: 'Não tenhais medo! Abri, escancarai as portas a Cristo!', autor: 'São João Paulo II', tipo: 'fe' },
+      { texto: 'Fazei tudo o que ele vos disser.', autor: 'João 2,5', tipo: 'fe' },
+      // Foco & Constância (Estudos)
+      { texto: 'A constância vence o talento nos dias em que a motivação não aparece.', autor: 'Foco & Constância', tipo: 'foco' },
+      { texto: 'Cada questão revisada hoje é uma pegadinha a menos no dia da prova.', autor: 'Rumo ao TJAM', tipo: 'foco' },
+      { texto: 'Errar no treino não é atraso — é o exato momento em que o aprendizado se firma.', autor: 'Foco & Constância', tipo: 'foco' },
+      { texto: 'Disciplina é lembrar-se do que você mais quer quando o cansaço pede para parar.', autor: 'Foco & Constância', tipo: 'foco' },
+      { texto: 'Não existe bloco pequeno: trinta minutos bem feitos constroem a sua aprovação.', autor: 'Rumo ao TJAM', tipo: 'foco' },
+      { texto: 'A aprovação não nasce de um dia perfeito, mas da soma de muitos dias possíveis.', autor: 'Foco & Constância', tipo: 'foco' },
+      { texto: 'Um passo firme por dia já coloca você à frente de ontem.', autor: 'Foco & Constância', tipo: 'foco' },
+      { texto: 'O caderno de erros de hoje é o gabarito que garante a sua vaga amanhã.', autor: 'Rumo ao TJAM', tipo: 'foco' },
+      { texto: 'A calma na leitura vale tanto quanto o conhecimento da lei.', autor: 'Rumo ao TJAM', tipo: 'foco' },
+      { texto: 'Você não precisa saber tudo hoje; só precisa terminar o passo de hoje.', autor: 'Foco & Constância', tipo: 'foco' }
+    ];
+
+    function getIndiceFraseDoDia() {
+      const hoje = new Date().toLocaleDateString('en-CA');
+      let hash = 0;
+      for (let i = 0; i < hoje.length; i++) {
+        hash = ((hash << 5) - hash) + hoje.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash) % FRASES_MOTIVACIONAIS.length;
+    }
+
+    function sortearIndiceFrase(evitarIdx = null) {
+      const n = FRASES_MOTIVACIONAIS.length;
+      if (n <= 1) return 0;
+      let idx = Math.floor(Math.random() * n);
+      if (idx === evitarIdx) idx = (idx + 1) % n;
+      state.ultimaFraseIdx = idx;
+      return idx;
+    }
+
+    function renderFraseHome() {
+      if (state.fraseHomeIdx === null) {
+        state.fraseHomeIdx = getIndiceFraseDoDia();
+        state.ultimaFraseIdx = state.fraseHomeIdx;
+      }
+      const f = FRASES_MOTIVACIONAIS[state.fraseHomeIdx];
+      const tag = document.getElementById('dash-frase-tag');
+      const txt = document.getElementById('dash-frase-texto');
+      const aut = document.getElementById('dash-frase-autor');
+      const icoWrap = document.getElementById('dash-frase-icon-wrap');
+      if (!tag || !txt || !aut) return;
+      tag.textContent = f.tipo === 'fe' ? 'Fé & Esperança' : 'Foco & Constância';
+      tag.className = `text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+        f.tipo === 'fe'
+          ? 'bg-dourado/20 text-bordo dark:text-dourado-light'
+          : 'bg-bordo/10 text-bordo dark:bg-dourado/15 dark:text-dourado-light'
+      }`;
+      txt.textContent = `“${f.texto}”`;
+      aut.textContent = `— ${f.autor}`;
+      if (icoWrap) icoWrap.innerHTML = `<i data-lucide="${f.tipo === 'fe' ? 'heart-handshake' : 'quote'}" class="w-3.5 h-3.5"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function trocarFraseHome() {
+      state.fraseHomeIdx = sortearIndiceFrase(state.fraseHomeIdx);
+      renderFraseHome();
+      lucide.createIcons();
+    }
+
+    function montarHtmlFraseCard(idx, idPrefix) {
+      const f = FRASES_MOTIVACIONAIS[idx];
+      const label = f.tipo === 'fe' ? 'Fé & Esperança' : 'Foco & Constância';
+      return `
+        <div class="mt-4 mx-auto max-w-xl rounded-2xl p-4 sm:p-5 border border-dourado/40 bg-gradient-to-br from-creme to-dourado/10 dark:from-stone-950 dark:to-bordo-dark/40 text-left space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="${idPrefix}-tag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-dourado/20 text-bordo dark:text-dourado-light">${label}</span>
+            <button type="button" onclick="trocarFraseResultado('${idPrefix}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500 hover:text-bordo dark:text-stone-400 dark:hover:text-dourado transition">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>Outra frase
+            </button>
+          </div>
+          <p id="${idPrefix}-texto" class="text-sm italic leading-relaxed text-stone-700 dark:text-stone-200">“${escapeHtml(f.texto)}”</p>
+          <p id="${idPrefix}-autor" class="text-xs font-semibold text-bordo dark:text-dourado-light">— ${escapeHtml(f.autor)}</p>
+        </div>`;
+    }
+
+    function trocarFraseResultado(idPrefix) {
+      const idx = sortearIndiceFrase(state.ultimaFraseIdx);
+      const f = FRASES_MOTIVACIONAIS[idx];
+      const tag = document.getElementById(`${idPrefix}-tag`);
+      const txt = document.getElementById(`${idPrefix}-texto`);
+      const aut = document.getElementById(`${idPrefix}-autor`);
+      if (tag) tag.textContent = f.tipo === 'fe' ? 'Fé & Esperança' : 'Foco & Constância';
+      if (txt) txt.textContent = `“${f.texto}”`;
+      if (aut) aut.textContent = `— ${f.autor}`;
+    }
+
     // ESTADO GLOBAL
     let state = {
       perfil: { id: NAY_USER_ID, nome: 'Nayara', trilha_ativa: 'analista', meta_diaria_questoes: 30, is_admin: true },
@@ -564,6 +697,11 @@
       respostas: [],
       treinoLista: [],
       treinoIdx: 0,
+      treinoAcertos: 0,
+      treinoErros: 0,
+      treinoRespondida: false,
+      fraseHomeIdx: null,
+      ultimaFraseIdx: null,
       topicoAberto: null,
       resumoAberto: null,
       sim: null,
@@ -741,6 +879,7 @@
 
     // DASHBOARD
     function renderDashboard() {
+      renderFraseHome();
       const validas = state.respostas.filter(r => r.acertou !== null);
       const acertos = validas.filter(r => r.acertou).length;
       const taxa = validas.length ? Math.round((acertos / validas.length) * 100) : 0;
@@ -931,11 +1070,16 @@
       }
       state.treinoLista = data.sort(() => Math.random() - 0.5);
       state.treinoIdx = 0;
+      state.treinoAcertos = 0;
+      state.treinoErros = 0;
+      state.treinoRespondida = false;
       renderQuestaoTreino();
     }
 
     function renderQuestaoTreino() {
       const q = state.treinoLista[state.treinoIdx];
+      const jaResp = state.treinoAcertos + state.treinoErros;
+      state.treinoRespondida = false;
       document.getElementById('treino-area').innerHTML = `
         <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 sm:p-6 border border-stone-200 dark:border-stone-800 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -943,7 +1087,10 @@
               <span class="font-bold text-bordo dark:text-dourado block">${q.materias?.nome} • ${q.banca} (${q.ano})</span>
               ${q.topicos?.titulo ? `<span class="text-[11px] text-stone-500 dark:text-stone-400">Aula: ${escapeHtml(q.topicos.titulo)}</span>` : ''}
             </div>
-            <span class="text-stone-400">Questão ${state.treinoIdx + 1} de ${state.treinoLista.length}</span>
+            <div class="flex items-center gap-3">
+              <span class="text-stone-400">Questão ${state.treinoIdx + 1} de ${state.treinoLista.length}</span>
+              ${jaResp > 0 ? `<button type="button" onclick="renderConclusaoTreino()" class="text-[11px] font-semibold text-bordo dark:text-dourado hover:underline">Encerrar</button>` : ''}
+            </div>
           </div>
           <p class="text-sm sm:text-base leading-relaxed">${q.enunciado}</p>
           <div id="treino-btns" class="grid grid-cols-2 gap-3 pt-2">
@@ -951,7 +1098,7 @@
             <button onclick="responderTreino(false)" class="py-3 rounded-xl border-2 border-rose-500/40 hover:bg-rose-500 hover:text-white font-bold text-sm transition">ERRADO</button>
           </div>
           <div id="treino-feedback" class="hidden rounded-xl p-4 text-sm space-y-2"></div>
-          <div id="treino-next" class="hidden pt-2 flex items-center justify-between gap-2">
+          <div id="treino-next" class="hidden pt-2 flex flex-wrap items-center justify-between gap-2">
             <button onclick="explicarQuestao('treino', ${state.treinoIdx})" class="px-3.5 py-2 rounded-xl bg-dourado/20 text-bordo dark:text-dourado text-xs font-bold flex items-center gap-1 hover:bg-dourado/30">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Explicar com IA
             </button>
@@ -962,8 +1109,13 @@
     }
 
     async function responderTreino(resp) {
+      if (state.treinoRespondida) return;
+      state.treinoRespondida = true;
       const q = state.treinoLista[state.treinoIdx];
       const acertou = resp === q.gabarito;
+      if (acertou) state.treinoAcertos++;
+      else state.treinoErros++;
+
       document.getElementById('treino-btns').classList.add('pointer-events-none', 'opacity-60');
       const fb = document.getElementById('treino-feedback');
       fb.className = `rounded-xl p-4 text-sm space-y-2 border ${acertou ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'}`;
@@ -985,7 +1137,59 @@
 
     function proximaTreino() {
       if (state.treinoIdx + 1 < state.treinoLista.length) { state.treinoIdx++; renderQuestaoTreino(); }
-      else { toast('Bloco concluído!'); iniciarTreino(); }
+      else { renderConclusaoTreino(); }
+    }
+
+    function renderConclusaoTreino() {
+      const total = state.treinoAcertos + state.treinoErros;
+      const pct = total ? Math.round((state.treinoAcertos / total) * 100) : 0;
+      const nome = escapeHtml(state.perfil.nome || 'Nayara');
+      const titulo = pct >= 80
+        ? `Mandou muito bem, ${nome}!`
+        : pct >= 50
+          ? `Bom trabalho, ${nome}!`
+          : `Treino concluído, ${nome}!`;
+      const subtitulo = pct >= 80
+        ? 'Excelente aproveitamento neste bloco.'
+        : pct >= 50
+          ? 'Você está evoluindo com constância.'
+          : 'Cada questão revisada agora fortalece a sua base.';
+      const fraseIdx = sortearIndiceFrase(state.ultimaFraseIdx);
+
+      document.getElementById('treino-area').innerHTML = `
+        <div class="bg-white dark:bg-stone-900 rounded-2xl p-6 sm:p-8 border border-dourado/40 shadow-sm text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-bordo text-dourado flex items-center justify-center border border-dourado/50 shadow-sm">
+            <i data-lucide="award" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-bordo dark:text-dourado">${titulo}</h3>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">${subtitulo}</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto pt-1">
+            <div class="rounded-xl p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+              <p class="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">${state.treinoAcertos}</p>
+              <p class="text-[11px] text-stone-500">Acertos</p>
+            </div>
+            <div class="rounded-xl p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+              <p class="text-lg sm:text-xl font-bold text-rose-600 dark:text-rose-400">${state.treinoErros}</p>
+              <p class="text-[11px] text-stone-500">Erros</p>
+            </div>
+            <div class="rounded-xl p-3 bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700">
+              <p class="text-lg sm:text-xl font-bold text-bordo dark:text-dourado">${pct}%</p>
+              <p class="text-[11px] text-stone-500">Aproveit.</p>
+            </div>
+          </div>
+
+          ${montarHtmlFraseCard(fraseIdx, 'treino-fim-frase')}
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button onclick="iniciarTreino()" class="px-5 py-2.5 rounded-xl bg-bordo hover:bg-bordo-light text-white text-sm font-semibold">Novo bloco</button>
+            ${state.treinoErros > 0 ? `<button onclick="navigate('erros')" class="px-4 py-2.5 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-sm font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40">Ver erros</button>` : ''}
+            <button onclick="navigate('dashboard')" class="px-4 py-2.5 rounded-xl bg-stone-100 dark:bg-stone-800 text-sm font-semibold hover:opacity-80">Início</button>
+          </div>
+        </div>`;
+      lucide.createIcons();
     }
 
     // SIMULADOS
@@ -1128,6 +1332,7 @@
           <h3 class="text-xl font-bold text-bordo dark:text-dourado">Resultado: ${liquida.toFixed(2)} pontos</h3>
           <p class="text-sm">${acertos} certas (+${acertos}) • ${erros} erradas (-${(erros * 0.5).toFixed(2)}) • ${branco} em branco</p>
           <p class="text-xs text-stone-500">P1 (Básicos): ${p1.toFixed(2)} pts | P2 (Específicos): ${p2.toFixed(2)} pts</p>
+          ${montarHtmlFraseCard(sortearIndiceFrase(state.ultimaFraseIdx), 'sim-fim-frase')}
           <button onclick="voltarSimSetup()" class="mt-3 px-6 py-2.5 rounded-xl bg-bordo text-white text-sm font-semibold">Voltar aos simulados</button>
         </div>
         <div class="space-y-3">
