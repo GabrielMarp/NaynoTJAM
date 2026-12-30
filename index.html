@@ -12,10 +12,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Nay no TJAM" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/marked/marked.min.js](https://cdn.jsdelivr.net/npm/marked/marked.min.js)"></script>
 
   <script>
     tailwind.config = {
@@ -34,14 +34,15 @@
 
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .prose h2 { font-size: 1.15rem; font-weight: 700; margin-top: 1.1rem; margin-bottom: 0.4rem; color: #4A1525; }
+    .prose h2 { font-size: 1.1rem; font-weight: 700; margin-top: 1rem; margin-bottom: 0.35rem; color: #4A1525; }
     .dark .prose h2 { color: #DFBE78; }
-    .prose h3 { font-size: 1rem; font-weight: 600; margin-top: 0.9rem; margin-bottom: 0.3rem; }
-    .prose p { margin-bottom: 0.65rem; line-height: 1.65; }
-    .prose ul, .prose ol { margin-left: 1.25rem; margin-bottom: 0.75rem; list-style: disc; }
+    .prose h3 { font-size: 0.98rem; font-weight: 600; margin-top: 0.85rem; margin-bottom: 0.25rem; }
+    .prose p { margin-bottom: 0.6rem; line-height: 1.6; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose ul, .prose ol { margin-left: 1.2rem; margin-bottom: 0.65rem; list-style: disc; }
     .prose ol { list-style: decimal; }
-    .prose li { margin-bottom: 0.3rem; line-height: 1.55; }
-    .prose blockquote { border-left: 3px solid #C69C4D; padding-left: 0.85rem; margin: 0.75rem 0; opacity: 0.9; font-style: italic; }
+    .prose li { margin-bottom: 0.25rem; line-height: 1.5; }
+    .prose blockquote { border-left: 3px solid #C69C4D; padding-left: 0.8rem; margin: 0.65rem 0; opacity: 0.9; font-style: italic; }
     .prose strong { font-weight: 700; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -50,7 +51,7 @@
 <body class="bg-creme text-stone-800 dark:bg-stone-950 dark:text-stone-100 min-h-screen transition-colors">
 
   <!-- TOAST -->
-  <div id="toast" class="fixed top-4 right-4 left-4 sm:left-auto z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-lg text-white"></div>
+  <div id="toast" class="fixed top-4 right-4 left-4 sm:left-auto z-[60] hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-lg text-white"></div>
 
   <!-- APP PRINCIPAL -->
   <div id="app-screen" class="min-h-screen flex flex-col">
@@ -58,22 +59,26 @@
     <!-- HEADER -->
     <header class="sticky top-0 z-30 bg-bordo text-white shadow-md">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-bordo-dark border border-dourado/50 text-dourado flex items-center justify-center">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-bordo-dark border border-dourado/50 text-dourado flex items-center justify-center">
             <i data-lucide="scale" class="w-5 h-5"></i>
           </div>
-          <div>
-            <h1 class="font-bold text-sm sm:text-base leading-tight">Nay no TJAM</h1>
-            <p id="header-greeting" class="text-[11px] text-dourado-light leading-tight">Olá, Nayara • Rumo à posse</p>
+          <div class="truncate">
+            <h1 class="font-bold text-sm sm:text-base leading-tight truncate">Nay no TJAM</h1>
+            <p id="header-greeting" class="text-[11px] text-dourado-light leading-tight truncate">Olá, Nayara • Rumo à posse</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Seletor de Trilha -->
-          <div class="flex bg-bordo-dark rounded-lg p-0.5 text-[11px] font-semibold border border-dourado/30">
-            <button id="trilha-analista" onclick="setTrilha('analista')" class="px-2.5 py-1 rounded-md transition">Analista</button>
-            <button id="trilha-assistente" onclick="setTrilha('assistente')" class="px-2.5 py-1 rounded-md transition">Assistente</button>
+          <div class="flex bg-bordo-dark rounded-lg p-0.5 text-[10px] sm:text-[11px] font-semibold border border-dourado/30">
+            <button id="trilha-analista" onclick="setTrilha('analista')" class="px-2 sm:px-2.5 py-1 rounded-md transition">Analista</button>
+            <button id="trilha-assistente" onclick="setTrilha('assistente')" class="px-2 sm:px-2.5 py-1 rounded-md transition">Assistente</button>
           </div>
+          <!-- Botão Tutor IA -->
+          <button onclick="abrirTutorIA()" title="Abrir Tutor IA" class="px-2.5 py-1.5 rounded-lg bg-dourado text-bordo-dark hover:bg-dourado-light font-bold text-[11px] flex items-center gap-1 transition shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>IA</span>
+          </button>
           <button onclick="toggleDark()" title="Alternar tema" class="p-2 rounded-lg hover:bg-bordo-light transition">
             <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
@@ -214,28 +219,58 @@
       <!-- ADMIN -->
       <section id="view-admin" class="view hidden space-y-6">
         <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 border border-stone-200 dark:border-stone-800 space-y-3">
-          <h2 class="font-bold text-base text-bordo dark:text-dourado">1. Cadastrar Tópico + Resumo</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-base text-bordo dark:text-dourado">1. Cadastrar Tópico + Resumo</h2>
+            <button id="btn-gerar-resumo-ia" type="button" onclick="gerarResumoIA()" class="px-3 py-1.5 rounded-lg bg-dourado text-bordo-dark hover:bg-dourado-light text-xs font-bold flex items-center gap-1 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Gerar com IA
+            </button>
+          </div>
           <form onsubmit="salvarResumoAdmin(event)" class="space-y-3">
             <div class="grid sm:grid-cols-2 gap-3">
               <select id="adm-materia" required class="rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm"></select>
-              <input id="adm-titulo" required placeholder="Título do tópico" class="rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm" />
+              <input id="adm-titulo" required placeholder="Título do tópico (ex: Improbidade Administrativa)" class="rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm" />
             </div>
             <input id="adm-atualizacao" placeholder="Nota de atualização (opcional, ex: Lei 14.133/2021)" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm" />
             <div class="flex gap-4 text-xs font-semibold">
               <label class="flex items-center gap-1.5"><input id="adm-trilha-an" type="checkbox" checked /> Analista</label>
               <label class="flex items-center gap-1.5"><input id="adm-trilha-as" type="checkbox" checked /> Assistente</label>
             </div>
-            <textarea id="adm-md" required rows="6" placeholder="Resumo em Markdown (use ## para títulos, **negrito**, - listas)" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm font-mono"></textarea>
+            <textarea id="adm-md" required rows="6" placeholder="Resumo em Markdown (ou preencha a matéria/título e clique em Gerar com IA)" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm font-mono"></textarea>
             <textarea id="adm-pontos" rows="3" placeholder="Pontos-chave para revisão rápida (um por linha)" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-sm"></textarea>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-bordo text-white text-sm font-semibold">Salvar Resumo</button>
           </form>
         </div>
 
-        <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 border border-stone-200 dark:border-stone-800 space-y-3">
+        <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 border border-stone-200 dark:border-stone-800 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="font-bold text-base text-bordo dark:text-dourado">2. Importar Questões em Lote (JSON)</h2>
             <button onclick="preencherExemploJson()" class="text-xs font-semibold text-dourado-dark dark:text-dourado hover:underline">Ver exemplo</button>
           </div>
+
+          <!-- Gerador de Questões com IA -->
+          <div class="bg-dourado/10 border border-dourado/30 rounded-xl p-3.5 space-y-2.5">
+            <p class="text-xs font-bold text-bordo dark:text-dourado flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Gerador rápido com IA (Cebraspe)</p>
+            <div class="grid sm:grid-cols-4 gap-2">
+              <select id="adm-ia-q-materia" class="rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-2.5 py-2 text-xs"></select>
+              <input id="adm-ia-q-tema" placeholder="Tema (ex: Poder de Polícia)" class="sm:col-span-2 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-2.5 py-2 text-xs" />
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="adm-ia-q-qtd" type="number" min="1" max="10" value="5" title="Quantidade" class="rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-2 py-2 text-xs" />
+                <select id="adm-ia-q-dif" class="rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-1.5 py-2 text-xs">
+                  <option value="facil">Fácil</option>
+                  <option value="media" selected>Média</option>
+                  <option value="dificil">Difícil</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-4 text-xs font-semibold">
+                <label class="flex items-center gap-1.5"><input id="adm-ia-q-an" type="checkbox" checked /> Analista</label>
+                <label class="flex items-center gap-1.5"><input id="adm-ia-q-as" type="checkbox" checked /> Assistente</label>
+              </div>
+              <button id="btn-gerar-q-ia" onclick="gerarQuestoesIA()" class="px-3.5 py-1.5 rounded-lg bg-bordo hover:bg-bordo-light text-white text-xs font-semibold">Gerar JSON abaixo</button>
+            </div>
+          </div>
+
           <p class="text-xs text-stone-500">Use a <strong>sigla</strong> da matéria (PORT, GEO-AM, LEG-INST, ACESS, INFO, D.ADM, D.CONST, DPC, DPP, D.CIV, D.PEN, ADM). Gabarito: <code>true</code> (Certo) ou <code>false</code> (Errado).</p>
           <textarea id="adm-json" rows="8" placeholder='[{"sigla":"D.CONST","trilhas":["analista","assistente"],"dificuldade":"media","enunciado":"...","gabarito":true,"comentario":"...","referencia_legal":"Art. 5º, CF/88"}]' class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 text-xs font-mono"></textarea>
           <button onclick="importarQuestoes()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Importar Questões</button>
@@ -256,7 +291,7 @@
   </div>
 
   <!-- MODAL LEITURA DE RESUMO -->
-  <div id="modal-resumo" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="modal-resumo" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white dark:bg-stone-900 w-full max-w-2xl max-h-[90vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-4 bg-bordo text-white flex items-start justify-between gap-3">
         <div>
@@ -273,10 +308,50 @@
           <ul id="mr-pontos" class="space-y-1.5 text-xs list-disc ml-4"></ul>
         </div>
       </div>
-      <div class="px-5 py-3 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2 bg-stone-50 dark:bg-stone-950">
-        <button id="mr-btn-estudado" onclick="toggleEstudado()" class="px-4 py-2 rounded-xl text-xs font-semibold transition"></button>
-        <button onclick="addRevisao()" class="px-4 py-2 rounded-xl bg-dourado text-bordo-dark text-xs font-bold">+1 Revisão (<span id="mr-rev">0</span>)</button>
+      <div class="px-5 py-3 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2 bg-stone-50 dark:bg-stone-950">
+        <div class="flex items-center gap-2">
+          <button id="mr-btn-estudado" onclick="toggleEstudado()" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition"></button>
+          <button onclick="perguntarSobreResumo()" class="px-3 py-2 rounded-xl bg-bordo/10 text-bordo dark:bg-dourado/20 dark:text-dourado text-xs font-bold flex items-center gap-1 hover:opacity-80">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Dúvida
+          </button>
+        </div>
+        <button onclick="addRevisao()" class="px-3.5 py-2 rounded-xl bg-dourado text-bordo-dark text-xs font-bold">+1 Revisão (<span id="mr-rev">0</span>)</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL TUTOR IA -->
+  <div id="modal-ia" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-stone-900 w-full max-w-xl h-[88vh] sm:h-[82vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-dourado/30">
+      <div class="px-4 py-3.5 bg-bordo text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-dourado text-bordo-dark flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm leading-tight">Tutor IA • TJAM</h3>
+            <p class="text-[10px] text-dourado-light leading-tight">Foco Cebraspe • Legislação vigente</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="limparChatIA()" class="px-2.5 py-1 rounded-lg text-[11px] hover:bg-bordo-light text-white/80">Limpar</button>
+          <button onclick="fecharTutorIA()" class="p-1.5 rounded-lg hover:bg-bordo-light"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+
+      <div id="ia-contexto-bar" class="hidden px-4 py-2 bg-dourado/15 border-b border-dourado/30 flex items-center justify-between gap-2 text-[11px]">
+        <span id="ia-contexto-label" class="font-semibold text-bordo dark:text-dourado truncate"></span>
+        <button onclick="limparContextoIA()" class="text-stone-500 hover:text-stone-800 dark:hover:text-white shrink-0">✕</button>
+      </div>
+
+      <div id="ia-mensagens" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm bg-creme/60 dark:bg-stone-950/60"></div>
+
+      <form onsubmit="enviarMensagemIA(event)" class="p-3 border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 flex gap-2">
+        <input id="ia-input" type="text" autocomplete="off" placeholder="Pergunte qualquer coisa do edital..." class="flex-1 rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
+        <button id="ia-send-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-bordo hover:bg-bordo-light text-white font-semibold text-sm flex items-center justify-center disabled:opacity-50">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -284,7 +359,7 @@
     // =========================================================================
     // CONFIGURAÇÃO SUPABASE (NAY NO TJAM — ACESSO DIRETO)
     // =========================================================================
-    const SUPABASE_URL = 'https://jmponkrxayinmtrdusty.supabase.co';
+    const SUPABASE_URL = '[https://jmponkrxayinmtrdusty.supabase.co](https://jmponkrxayinmtrdusty.supabase.co)';
     const SUPABASE_ANON_KEY = 'sb_publishable_duqFXRSUO4h2gr4KxZcwQA_SFOSUzIe';
     const NAY_USER_ID = '00000000-0000-0000-0000-000000000001';
 
@@ -304,8 +379,15 @@
       treinoLista: [],
       treinoIdx: 0,
       topicoAberto: null,
+      resumoAberto: null,
       sim: null,
-      simTimer: null
+      simTimer: null,
+      ultimoSimItens: [],
+      errosCache: [],
+      iaHistorico: [],
+      iaContexto: null,
+      iaContextoLabel: null,
+      iaOcupada: false
     };
 
     // TEMA
@@ -315,12 +397,31 @@
       localStorage.setItem('nay_dark', isDark ? '1' : '0');
     }
 
-    // TOAST
+    // UTILITÁRIOS
     function toast(msg, type = 'ok') {
       const el = document.getElementById('toast');
       el.textContent = msg;
-      el.className = `fixed top-4 right-4 left-4 sm:left-auto z-50 max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-lg text-white ${type === 'err' ? 'bg-rose-600' : 'bg-emerald-600'}`;
-      setTimeout(() => el.classList.add('hidden'), 3200);
+      el.className = `fixed top-4 right-4 left-4 sm:left-auto z-[60] max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-lg text-white ${type === 'err' ? 'bg-rose-600' : 'bg-emerald-600'}`;
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function chamarIA(payload) {
+      const resp = await fetch('/api/ia', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || `Erro HTTP ${resp.status}`);
+      return data;
     }
 
     // INICIALIZAÇÃO DIRETA
@@ -341,9 +442,7 @@
       ]);
 
       const erro = p.error || m.error || t.error || r.error || pr.error || resp.error;
-      if (erro) {
-        toast('Erro ao carregar dados: ' + erro.message, 'err');
-      }
+      if (erro) toast('Erro ao carregar dados: ' + erro.message, 'err');
 
       if (p.data) state.perfil = p.data;
       state.trilha = state.perfil.trilha_ativa || 'analista';
@@ -377,8 +476,8 @@
 
     function atualizarBotoesTrilha() {
       const an = state.trilha === 'analista';
-      document.getElementById('trilha-analista').className = `px-2.5 py-1 rounded-md transition ${an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
-      document.getElementById('trilha-assistente').className = `px-2.5 py-1 rounded-md transition ${!an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
+      document.getElementById('trilha-analista').className = `px-2 sm:px-2.5 py-1 rounded-md transition ${an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
+      document.getElementById('trilha-assistente').className = `px-2 sm:px-2.5 py-1 rounded-md transition ${!an ? 'bg-dourado text-bordo-dark' : 'text-white/75 hover:text-white'}`;
     }
 
     function popularSelects() {
@@ -386,7 +485,9 @@
       const opts = '<option value="">Todas as matérias</option>' + mats.map(m => `<option value="${m.id}">${m.nome}</option>`).join('');
       document.getElementById('treino-materia').innerHTML = opts;
       document.getElementById('sim-materia').innerHTML = opts;
-      document.getElementById('adm-materia').innerHTML = state.materias.map(m => `<option value="${m.id}">${m.sigla} — ${m.nome}</option>`).join('');
+      const allOpts = state.materias.map(m => `<option value="${m.id}">${m.sigla} — ${m.nome}</option>`).join('');
+      document.getElementById('adm-materia').innerHTML = allOpts;
+      document.getElementById('adm-ia-q-materia').innerHTML = allOpts;
     }
 
     // NAVEGAÇÃO
@@ -425,7 +526,6 @@
       document.getElementById('stat-hoje').textContent = `${hojeQtd} / ${meta}`;
       document.getElementById('bar-meta').style.width = `${Math.min(100, (hojeQtd / meta) * 100)}%`;
 
-      // Streak
       const dias = [...new Set(state.respostas.map(r => r.created_at.slice(0, 10)))].sort().reverse();
       let streak = 0;
       let cursor = new Date();
@@ -516,6 +616,7 @@
       if (!res) return toast('Resumo ainda não cadastrado para este tópico.', 'err');
       const mat = state.materias.find(m => m.id === top.materia_id);
       state.topicoAberto = top;
+      state.resumoAberto = res;
 
       document.getElementById('mr-materia').textContent = mat?.nome || '';
       document.getElementById('mr-titulo').textContent = top.titulo;
@@ -537,7 +638,7 @@
       const prog = state.progresso[state.topicoAberto.id] || { estudado: false, revisoes: 0 };
       const btn = document.getElementById('mr-btn-estudado');
       btn.textContent = prog.estudado ? '✓ Estudado' : 'Marcar como estudado';
-      btn.className = `px-4 py-2 rounded-xl text-xs font-semibold transition ${prog.estudado ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-stone-800'}`;
+      btn.className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition ${prog.estudado ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-stone-800'}`;
       document.getElementById('mr-rev').textContent = prog.revisoes || 0;
     }
 
@@ -566,6 +667,12 @@
 
     function fecharModalResumo() {
       document.getElementById('modal-resumo').classList.add('hidden');
+    }
+
+    function perguntarSobreResumo() {
+      if (!state.topicoAberto || !state.resumoAberto) return;
+      const ctx = `Resumo: ${state.topicoAberto.titulo}\n\n${state.resumoAberto.conteudo_md.slice(0, 3500)}`;
+      abrirTutorIA(ctx, `Resumo: ${state.topicoAberto.titulo}`);
     }
 
     // TREINO LIVRE
@@ -600,10 +707,14 @@
             <button onclick="responderTreino(false)" class="py-3 rounded-xl border-2 border-rose-500/40 hover:bg-rose-500 hover:text-white font-bold text-sm transition">ERRADO</button>
           </div>
           <div id="treino-feedback" class="hidden rounded-xl p-4 text-sm space-y-2"></div>
-          <div id="treino-next" class="hidden pt-2 flex justify-end">
+          <div id="treino-next" class="hidden pt-2 flex items-center justify-between gap-2">
+            <button onclick="explicarQuestao('treino', ${state.treinoIdx})" class="px-3.5 py-2 rounded-xl bg-dourado/20 text-bordo dark:text-dourado text-xs font-bold flex items-center gap-1 hover:bg-dourado/30">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Explicar com IA
+            </button>
             <button onclick="proximaTreino()" class="px-5 py-2.5 rounded-xl bg-bordo text-white text-sm font-semibold">${state.treinoIdx + 1 < state.treinoLista.length ? 'Próxima →' : 'Finalizar bloco'}</button>
           </div>
         </div>`;
+      lucide.createIcons();
     }
 
     async function responderTreino(resp) {
@@ -740,6 +851,7 @@
     async function finalizarSimulado() {
       clearInterval(state.simTimer);
       const s = state.sim;
+      state.ultimoSimItens = s.itens;
       let acertos = 0, erros = 0, branco = 0, p1 = 0, p2 = 0;
       const rows = s.itens.map((q, i) => {
         const resp = s.respostas[i];
@@ -780,16 +892,20 @@
             const ok = resp === q.gabarito;
             const badge = resp === null ? 'bg-stone-200 text-stone-700' : ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
             return `
-              <div class="bg-white dark:bg-stone-900 rounded-xl p-4 border border-stone-200 dark:border-stone-800 text-xs space-y-1.5">
+              <div class="bg-white dark:bg-stone-900 rounded-xl p-4 border border-stone-200 dark:border-stone-800 text-xs space-y-2">
                 <div class="flex justify-between font-bold">
                   <span>#${i + 1} • ${q.materias?.nome}</span>
                   <span class="px-2 py-0.5 rounded ${badge}">${resp === null ? 'Branco' : ok ? 'Acertou' : 'Errou'} • Gab: ${q.gabarito ? 'C' : 'E'}</span>
                 </div>
                 <p class="text-sm">${q.enunciado}</p>
-                <p class="text-stone-600 dark:text-stone-300 pt-1"><strong>Comentário:</strong> ${q.comentario}</p>
+                <p class="text-stone-600 dark:text-stone-300"><strong>Comentário:</strong> ${q.comentario}</p>
+                <button onclick="explicarQuestao('sim', ${i})" class="inline-flex items-center gap-1 font-bold text-bordo dark:text-dourado hover:underline pt-1">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Explicar com IA
+                </button>
               </div>`;
           }).join('')}
         </div>`;
+      lucide.createIcons();
       await carregarDadosBase();
     }
 
@@ -808,11 +924,13 @@
       document.getElementById('erros-count').textContent = `${idsErradas.length} pendentes`;
 
       if (!idsErradas.length) {
+        state.errosCache = [];
         el.innerHTML = '<div class="bg-white dark:bg-stone-900 rounded-2xl p-8 text-center text-sm text-stone-500 border border-stone-200 dark:border-stone-800">Nenhum erro pendente. Mandando bem!</div>';
         return;
       }
       const { data } = await sb.from('questoes').select('*, materias(nome)').in('id', idsErradas);
-      el.innerHTML = (data || []).map(q => `
+      state.errosCache = data || [];
+      el.innerHTML = state.errosCache.map((q, i) => `
         <div class="bg-white dark:bg-stone-900 rounded-2xl p-5 border border-stone-200 dark:border-stone-800 space-y-3">
           <p class="text-xs font-bold text-bordo dark:text-dourado">${q.materias?.nome}</p>
           <p class="text-sm leading-relaxed">${q.enunciado}</p>
@@ -822,8 +940,14 @@
             <p class="mt-1 leading-relaxed">${q.comentario}</p>
             ${q.referencia_legal ? `<p class="mt-1 opacity-70">${q.referencia_legal}</p>` : ''}
           </details>
-          <button onclick="marcarResolvido('${q.id}', ${q.gabarito})" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">✓ Já dominei, tirar do caderno</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button onclick="explicarQuestao('erro', ${i})" class="inline-flex items-center gap-1 text-xs font-bold text-bordo dark:text-dourado hover:underline">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Explicar com IA
+            </button>
+            <button onclick="marcarResolvido('${q.id}', ${q.gabarito})" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">✓ Já dominei, tirar do caderno</button>
+          </div>
         </div>`).join('');
+      lucide.createIcons();
     }
 
     async function marcarResolvido(qid, gabarito) {
@@ -836,7 +960,211 @@
       renderErros();
     }
 
+    // TUTOR IA
+    function abrirTutorIA(contexto = null, label = null) {
+      if (contexto !== null) {
+        state.iaContexto = contexto;
+        state.iaContextoLabel = label;
+      }
+      atualizarBarraContextoIA();
+      renderChatIA();
+      document.getElementById('modal-ia').classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => document.getElementById('ia-input').focus(), 100);
+    }
+
+    function fecharTutorIA() {
+      document.getElementById('modal-ia').classList.add('hidden');
+    }
+
+    function limparContextoIA() {
+      state.iaContexto = null;
+      state.iaContextoLabel = null;
+      atualizarBarraContextoIA();
+    }
+
+    function limparChatIA() {
+      state.iaHistorico = [];
+      limparContextoIA();
+      renderChatIA();
+    }
+
+    function atualizarBarraContextoIA() {
+      const bar = document.getElementById('ia-contexto-bar');
+      if (state.iaContextoLabel) {
+        document.getElementById('ia-contexto-label').textContent = '📌 ' + state.iaContextoLabel;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function renderChatIA() {
+      const el = document.getElementById('ia-mensagens');
+      if (!state.iaHistorico.length && !state.iaOcupada) {
+        el.innerHTML = `
+          <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-4 space-y-3">
+            <p class="text-sm font-medium">Oi, ${escapeHtml(state.perfil.nome)}! Como posso te ajudar nos estudos pro TJAM hoje?</p>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="usarSugestaoIA('Qual a diferença entre anulação, revogação e cassação?')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-dourado/20 text-left">Anulação vs. revogação</button>
+              <button onclick="usarSugestaoIA('Me faça um resumo dos principais prazos da Lei 1.762/1986 do AM.')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-dourado/20 text-left">Prazos da Lei 1.762/86</button>
+              <button onclick="usarSugestaoIA('Crie um mnemônico para as 5 modalidades da Lei 14.133/2021.')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-dourado/20 text-left">Mnemônico Lei 14.133/21</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      let html = state.iaHistorico.map(m => {
+        if (m.role === 'user') {
+          return `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-br-sm bg-bordo text-white px-3.5 py-2.5 text-sm leading-relaxed">${escapeHtml(m.text)}</div></div>`;
+        }
+        return `<div class="flex justify-start"><div class="max-w-[92%] rounded-2xl rounded-bl-sm bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 px-4 py-3 text-sm prose">${marked.parse(m.text)}</div></div>`;
+      }).join('');
+
+      if (state.iaOcupada) {
+        html += `<div class="flex justify-start"><div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 px-4 py-2.5 text-xs text-stone-500 animate-pulse">Pensando...</div></div>`;
+      }
+
+      el.innerHTML = html;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function usarSugestaoIA(texto) {
+      document.getElementById('ia-input').value = texto;
+      enviarMensagemIA(new Event('submit'));
+    }
+
+    async function enviarMensagemIA(e) {
+      e.preventDefault();
+      if (state.iaOcupada) return;
+      const input = document.getElementById('ia-input');
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      const historicoEnvio = [...state.iaHistorico];
+      state.iaHistorico.push({ role: 'user', text: texto });
+      input.value = '';
+      state.iaOcupada = true;
+      document.getElementById('ia-send-btn').disabled = true;
+      renderChatIA();
+
+      try {
+        const res = await chamarIA({
+          action: 'chat',
+          mensagem: texto,
+          contexto: state.iaContexto,
+          historico: historicoEnvio,
+          trilha: state.trilha
+        });
+        state.iaHistorico.push({ role: 'model', text: res.texto });
+      } catch (err) {
+        state.iaHistorico.pop();
+        toast(err.message, 'err');
+      } finally {
+        state.iaOcupada = false;
+        document.getElementById('ia-send-btn').disabled = false;
+        renderChatIA();
+      }
+    }
+
+    async function explicarQuestao(origem, idx) {
+      if (state.iaOcupada) return;
+      const lista = origem === 'treino' ? state.treinoLista : origem === 'sim' ? state.ultimoSimItens : state.errosCache;
+      const q = lista[idx];
+      if (!q) return;
+
+      const ctx = `Questão (${q.materias?.nome || 'TJAM'}):\n${q.enunciado}\nGabarito: ${q.gabarito ? 'CERTO' : 'ERRADO'}\nComentário: ${q.comentario}`;
+      abrirTutorIA(ctx, `Questão: ${q.materias?.nome || 'TJAM'}`);
+
+      state.iaHistorico.push({ role: 'user', text: `Explique a questão: "${q.enunciado.slice(0, 140)}${q.enunciado.length > 140 ? '...' : ''}"` });
+      state.iaOcupada = true;
+      document.getElementById('ia-send-btn').disabled = true;
+      renderChatIA();
+
+      try {
+        const res = await chamarIA({
+          action: 'explicar',
+          trilha: state.trilha,
+          questao: {
+            materia: q.materias?.nome,
+            enunciado: q.enunciado,
+            gabarito: q.gabarito,
+            comentario: q.comentario,
+            referencia_legal: q.referencia_legal
+          }
+        });
+        state.iaHistorico.push({ role: 'model', text: res.texto });
+      } catch (err) {
+        state.iaHistorico.pop();
+        toast(err.message, 'err');
+      } finally {
+        state.iaOcupada = false;
+        document.getElementById('ia-send-btn').disabled = false;
+        renderChatIA();
+      }
+    }
+
     // ADMIN
+    async function gerarResumoIA() {
+      const matId = document.getElementById('adm-materia').value;
+      const tema = document.getElementById('adm-titulo').value.trim();
+      if (!tema) return toast('Digite primeiro o título do tópico.', 'err');
+      const mat = state.materias.find(m => m.id === matId);
+
+      const btn = document.getElementById('btn-gerar-resumo-ia');
+      btn.disabled = true;
+      btn.textContent = 'Gerando...';
+      try {
+        const res = await chamarIA({ action: 'gerar_resumo', materia: mat?.nome || 'TJAM', tema });
+        document.getElementById('adm-md').value = res.conteudo_md || '';
+        document.getElementById('adm-pontos').value = Array.isArray(res.pontos_chave) ? res.pontos_chave.join('\n') : '';
+        document.getElementById('adm-atualizacao').value = res.nota_atualizacao || '';
+        toast('Resumo gerado! Revise e clique em Salvar Resumo.');
+      } catch (err) {
+        toast('Erro ao gerar resumo: ' + err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Gerar com IA';
+        lucide.createIcons();
+      }
+    }
+
+    async function gerarQuestoesIA() {
+      const matId = document.getElementById('adm-ia-q-materia').value;
+      const tema = document.getElementById('adm-ia-q-tema').value.trim();
+      const quantidade = Number(document.getElementById('adm-ia-q-qtd').value) || 5;
+      const dificuldade = document.getElementById('adm-ia-q-dif').value;
+      const trilhas = [];
+      if (document.getElementById('adm-ia-q-an').checked) trilhas.push('analista');
+      if (document.getElementById('adm-ia-q-as').checked) trilhas.push('assistente');
+
+      if (!tema) return toast('Digite o tema das questões.', 'err');
+      if (!trilhas.length) return toast('Selecione ao menos uma trilha.', 'err');
+      const mat = state.materias.find(m => m.id === matId);
+
+      const btn = document.getElementById('btn-gerar-q-ia');
+      btn.disabled = true;
+      btn.textContent = 'Gerando...';
+      try {
+        const res = await chamarIA({
+          action: 'gerar_questoes',
+          sigla: mat.sigla,
+          materia: mat.nome,
+          tema,
+          quantidade,
+          dificuldade,
+          trilhas
+        });
+        document.getElementById('adm-json').value = JSON.stringify(res.questoes, null, 2);
+        toast(`${res.questoes.length} questões geradas! Revise e clique em Importar.`);
+      } catch (err) {
+        toast('Erro ao gerar questões: ' + err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gerar JSON abaixo';
+      }
+    }
+
     async function salvarResumoAdmin(e) {
       e.preventDefault();
       const trilhas = [];
@@ -871,7 +1199,7 @@
           sigla: "D.ADM",
           trilhas: ["analista", "assistente"],
           banca: "Cebraspe",
-          ano: 2024,
+          ano: 2026,
           dificuldade: "media",
           enunciado: "A Administração Pública pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos.",
           gabarito: true,
@@ -892,7 +1220,7 @@
             materia_id: mapa[q.sigla],
             trilhas: q.trilhas || ['analista', 'assistente'],
             banca: q.banca || 'Cebraspe',
-            ano: q.ano || 2024,
+            ano: q.ano || 2026,
             dificuldade: q.dificuldade || 'media',
             enunciado: q.enunciado,
             gabarito: Boolean(q.gabarito),
