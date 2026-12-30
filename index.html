@@ -50,42 +50,8 @@
   <!-- TOAST -->
   <div id="toast" class="fixed top-4 right-4 left-4 sm:left-auto z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-lg text-white"></div>
 
-  <!-- TELA DE AUTH -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-bordo-dark via-bordo to-stone-900">
-    <div class="w-full max-w-md bg-white dark:bg-stone-900 rounded-2xl shadow-2xl p-6 sm:p-8 border border-dourado/30">
-      <div class="text-center mb-6">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-bordo text-dourado flex items-center justify-center shadow-md mb-3 border border-dourado/50">
-          <i data-lucide="scale" class="w-8 h-8"></i>
-        </div>
-        <h1 class="text-2xl font-bold text-bordo dark:text-dourado">Nay no TJAM</h1>
-        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Plataforma de Estudos • Analista &amp; Assistente</p>
-      </div>
-
-      <div class="flex rounded-xl bg-stone-100 dark:bg-stone-800 p-1 mb-5 text-sm font-medium">
-        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg bg-white dark:bg-stone-700 text-bordo dark:text-white shadow-sm">Entrar</button>
-        <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-stone-500 dark:text-stone-400">Criar conta</button>
-      </div>
-
-      <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
-        <div id="field-nome" class="hidden">
-          <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-stone-300">Nome</label>
-          <input id="auth-nome" type="text" placeholder="Ex: Nayara" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-stone-300">E-mail</label>
-          <input id="auth-email" type="email" required placeholder="seu@email.com" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-stone-300">Senha</label>
-          <input id="auth-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-transparent px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
-        </div>
-        <button id="auth-submit" type="submit" class="w-full py-3 rounded-xl bg-bordo hover:bg-bordo-light text-white font-semibold text-sm shadow-md transition">Entrar</button>
-      </form>
-    </div>
-  </div>
-
   <!-- APP PRINCIPAL -->
-  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+  <div id="app-screen" class="min-h-screen flex flex-col">
 
     <!-- HEADER -->
     <header class="sticky top-0 z-30 bg-bordo text-white shadow-md">
@@ -96,7 +62,7 @@
           </div>
           <div>
             <h1 class="font-bold text-sm sm:text-base leading-tight">Nay no TJAM</h1>
-            <p id="header-greeting" class="text-[11px] text-dourado-light leading-tight">Rumo à posse</p>
+            <p id="header-greeting" class="text-[11px] text-dourado-light leading-tight">Olá, Nayara • Rumo à posse</p>
           </div>
         </div>
 
@@ -110,9 +76,6 @@
             <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           </button>
-          <button onclick="logout()" title="Sair" class="p-2 rounded-lg hover:bg-bordo-light transition">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
         </div>
       </div>
 
@@ -124,7 +87,7 @@
           <button onclick="navigate('treino')" data-nav="treino" class="nav-btn px-4 py-2.5 border-b-2 border-transparent hover:text-dourado-light flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i>Treino Livre</button>
           <button onclick="navigate('simulados')" data-nav="simulados" class="nav-btn px-4 py-2.5 border-b-2 border-transparent hover:text-dourado-light flex items-center gap-1.5"><i data-lucide="timer" class="w-4 h-4"></i>Simulados</button>
           <button onclick="navigate('erros')" data-nav="erros" class="nav-btn px-4 py-2.5 border-b-2 border-transparent hover:text-dourado-light flex items-center gap-1.5"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>Caderno de Erros</button>
-          <button onclick="navigate('admin')" data-nav="admin" class="nav-btn admin-only hidden px-4 py-2.5 border-b-2 border-transparent hover:text-dourado-light flex items-center gap-1.5 ml-auto text-dourado-light"><i data-lucide="shield-check" class="w-4 h-4"></i>Admin</button>
+          <button onclick="navigate('admin')" data-nav="admin" class="nav-btn px-4 py-2.5 border-b-2 border-transparent hover:text-dourado-light flex items-center gap-1.5 ml-auto text-dourado-light"><i data-lucide="shield-check" class="w-4 h-4"></i>Admin</button>
         </div>
       </nav>
     </header>
@@ -286,7 +249,7 @@
       <button onclick="navigate('treino')" data-nav="treino" class="nav-btn-mob flex flex-col items-center gap-0.5 text-stone-500"><i data-lucide="check-circle-2" class="w-5 h-5"></i>Treino</button>
       <button onclick="navigate('simulados')" data-nav="simulados" class="nav-btn-mob flex flex-col items-center gap-0.5 text-stone-500"><i data-lucide="timer" class="w-5 h-5"></i>Simulado</button>
       <button onclick="navigate('erros')" data-nav="erros" class="nav-btn-mob flex flex-col items-center gap-0.5 text-stone-500"><i data-lucide="rotate-ccw" class="w-5 h-5"></i>Erros</button>
-      <button onclick="navigate('admin')" data-nav="admin" class="nav-btn-mob admin-only hidden flex flex-col items-center gap-0.5 text-dourado"><i data-lucide="shield-check" class="w-5 h-5"></i>Admin</button>
+      <button onclick="navigate('admin')" data-nav="admin" class="nav-btn-mob flex flex-col items-center gap-0.5 text-dourado"><i data-lucide="shield-check" class="w-5 h-5"></i>Admin</button>
     </nav>
   </div>
 
@@ -317,19 +280,20 @@
 
   <script>
     // =========================================================================
-    // CONFIGURAÇÃO SUPABASE (NAY NO TJAM)
+    // CONFIGURAÇÃO SUPABASE (NAY NO TJAM — ACESSO DIRETO)
     // =========================================================================
     const SUPABASE_URL = 'https://jmponkrxayinmtrdusty.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_duqFXRSUO4h2gr4KxZcwQA_SFOSUzIe';
+    const NAY_USER_ID = '00000000-0000-0000-0000-000000000001';
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
 
     // ESTADO GLOBAL
     let state = {
-      user: null,
-      perfil: null,
+      perfil: { id: NAY_USER_ID, nome: 'Nayara', trilha_ativa: 'analista', meta_diaria_questoes: 30, is_admin: true },
       trilha: 'analista',
-      authMode: 'login',
       materias: [],
       topicos: [],
       resumos: [],
@@ -357,66 +321,29 @@
       setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    // AUTH
-    function switchAuthTab(mode) {
-      state.authMode = mode;
-      document.getElementById('field-nome').classList.toggle('hidden', mode === 'login');
-      document.getElementById('auth-submit').textContent = mode === 'login' ? 'Entrar' : 'Criar conta';
-      document.getElementById('tab-login').className = mode === 'login' ? 'flex-1 py-2 rounded-lg bg-white dark:bg-stone-700 text-bordo dark:text-white shadow-sm' : 'flex-1 py-2 rounded-lg text-stone-500';
-      document.getElementById('tab-signup').className = mode === 'signup' ? 'flex-1 py-2 rounded-lg bg-white dark:bg-stone-700 text-bordo dark:text-white shadow-sm' : 'flex-1 py-2 rounded-lg text-stone-500';
-    }
-
-    async function handleAuth(e) {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim();
-      const password = document.getElementById('auth-password').value;
-      const nome = document.getElementById('auth-nome').value.trim() || 'Nayara';
-
-      if (state.authMode === 'login') {
-        const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return toast('Erro ao entrar: ' + error.message, 'err');
-      } else {
-        const { error } = await sb.auth.signUp({ email, password, options: { data: { nome } } });
-        if (error) return toast('Erro ao cadastrar: ' + error.message, 'err');
-        toast('Conta criada com sucesso!');
-      }
-      initSession();
-    }
-
-    async function logout() {
-      await sb.auth.signOut();
-      location.reload();
-    }
-
-    // SESSÃO E CARGA INICIAL
-    async function initSession() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session) {
-        document.getElementById('auth-screen').classList.remove('hidden');
-        document.getElementById('app-screen').classList.add('hidden');
-        lucide.createIcons();
-        return;
-      }
-      state.user = session.user;
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-
+    // INICIALIZAÇÃO DIRETA
+    async function initApp() {
+      lucide.createIcons();
       await carregarDadosBase();
       navigate('dashboard');
-      lucide.createIcons();
     }
 
     async function carregarDadosBase() {
       const [p, m, t, r, pr, resp] = await Promise.all([
-        sb.from('perfis').select('*').eq('id', state.user.id).single(),
+        sb.from('perfis').select('*').eq('id', NAY_USER_ID).maybeSingle(),
         sb.from('materias').select('*').order('ordem'),
         sb.from('topicos').select('*').order('ordem'),
         sb.from('resumos').select('*'),
-        sb.from('progresso_topicos').select('*').eq('user_id', state.user.id),
-        sb.from('respostas_usuario').select('id, questao_id, acertou, resposta, created_at, questoes(materia_id, trilhas)').eq('user_id', state.user.id).order('created_at', { ascending: true })
+        sb.from('progresso_topicos').select('*').eq('user_id', NAY_USER_ID),
+        sb.from('respostas_usuario').select('id, questao_id, acertou, resposta, created_at, questoes(materia_id, trilhas)').eq('user_id', NAY_USER_ID).order('created_at', { ascending: true })
       ]);
 
-      state.perfil = p.data || { nome: 'Nayara', trilha_ativa: 'analista', meta_diaria_questoes: 30, is_admin: false };
+      const erro = p.error || m.error || t.error || r.error || pr.error || resp.error;
+      if (erro) {
+        toast('Erro ao carregar dados: ' + erro.message, 'err');
+      }
+
+      if (p.data) state.perfil = p.data;
       state.trilha = state.perfil.trilha_ativa || 'analista';
       state.materias = m.data || [];
       state.topicos = t.data || [];
@@ -426,7 +353,6 @@
       state.respostas = resp.data || [];
 
       document.getElementById('header-greeting').textContent = `Olá, ${state.perfil.nome} • Rumo à posse`;
-      document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !state.perfil.is_admin));
       atualizarBotoesTrilha();
       popularSelects();
     }
@@ -437,12 +363,14 @@
 
     async function setTrilha(trilha) {
       state.trilha = trilha;
+      state.perfil.trilha_ativa = trilha;
       atualizarBotoesTrilha();
       popularSelects();
       renderDashboard();
       renderResumos();
       renderSimSetup();
-      await sb.from('perfis').update({ trilha_ativa: trilha }).eq('id', state.user.id);
+      const { error } = await sb.from('perfis').update({ trilha_ativa: trilha }).eq('id', NAY_USER_ID);
+      if (error) toast('Erro ao salvar trilha: ' + error.message, 'err');
     }
 
     function atualizarBotoesTrilha() {
@@ -537,7 +465,8 @@
       const nova = prompt('Quantas questões por dia?', state.perfil.meta_diaria_questoes || 30);
       if (!nova || isNaN(nova) || Number(nova) < 1) return;
       state.perfil.meta_diaria_questoes = Number(nova);
-      await sb.from('perfis').update({ meta_diaria_questoes: Number(nova) }).eq('id', state.user.id);
+      const { error } = await sb.from('perfis').update({ meta_diaria_questoes: Number(nova) }).eq('id', NAY_USER_ID);
+      if (error) return toast('Erro ao salvar meta: ' + error.message, 'err');
       renderDashboard();
       toast('Meta atualizada!');
     }
@@ -613,8 +542,9 @@
     async function toggleEstudado() {
       const tid = state.topicoAberto.id;
       const atual = state.progresso[tid] || { estudado: false, revisoes: 0 };
-      const novo = { user_id: state.user.id, topico_id: tid, estudado: !atual.estudado, revisoes: atual.revisoes, ultima_revisao: new Date().toISOString() };
-      await sb.from('progresso_topicos').upsert(novo);
+      const novo = { user_id: NAY_USER_ID, topico_id: tid, estudado: !atual.estudado, revisoes: atual.revisoes, ultima_revisao: new Date().toISOString() };
+      const { error } = await sb.from('progresso_topicos').upsert(novo, { onConflict: 'user_id,topico_id' });
+      if (error) return toast('Erro ao atualizar: ' + error.message, 'err');
       state.progresso[tid] = novo;
       atualizarBotoesModalResumo();
       renderResumos();
@@ -623,8 +553,9 @@
     async function addRevisao() {
       const tid = state.topicoAberto.id;
       const atual = state.progresso[tid] || { estudado: true, revisoes: 0 };
-      const novo = { user_id: state.user.id, topico_id: tid, estudado: true, revisoes: (atual.revisoes || 0) + 1, ultima_revisao: new Date().toISOString() };
-      await sb.from('progresso_topicos').upsert(novo);
+      const novo = { user_id: NAY_USER_ID, topico_id: tid, estudado: true, revisoes: (atual.revisoes || 0) + 1, ultima_revisao: new Date().toISOString() };
+      const { error } = await sb.from('progresso_topicos').upsert(novo, { onConflict: 'user_id,topico_id' });
+      if (error) return toast('Erro ao registrar revisão: ' + error.message, 'err');
       state.progresso[tid] = novo;
       atualizarBotoesModalResumo();
       renderResumos();
@@ -688,9 +619,10 @@
       fb.classList.remove('hidden');
       document.getElementById('treino-next').classList.remove('hidden');
 
-      const { data } = await sb.from('respostas_usuario').insert({
-        user_id: state.user.id, questao_id: q.id, resposta: resp, acertou
+      const { data, error } = await sb.from('respostas_usuario').insert({
+        user_id: NAY_USER_ID, questao_id: q.id, resposta: resp, acertou
       }).select('id, questao_id, acertou, resposta, created_at, questoes(materia_id, trilhas)').single();
+      if (error) return toast('Erro ao salvar resposta: ' + error.message, 'err');
       if (data) state.respostas.push(data);
     }
 
@@ -707,7 +639,7 @@
         ? '120 itens (40 P1 + 80 P2) • 4h • +1,00 certo | -0,50 errado | Mínimos: 12 em P1 e 24 em P2.'
         : '100 itens (40 P1 + 60 P2) • 3h30 • +1,00 certo | -0,50 errado | Mínimos: 12 em P1 e 18 em P2.';
 
-      const { data } = await sb.from('simulados').select('*').eq('user_id', state.user.id).order('created_at', { ascending: false }).limit(10);
+      const { data } = await sb.from('simulados').select('*').eq('user_id', NAY_USER_ID).order('created_at', { ascending: false }).limit(10);
       const hist = document.getElementById('sim-historico');
       hist.innerHTML = (data && data.length) ? data.map(s => `
         <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60">
@@ -737,7 +669,8 @@
         titulo = `Personalizado (${qtd} itens)`;
       }
 
-      const { data } = await q.limit(300);
+      const { data, error } = await q.limit(300);
+      if (error) return toast('Erro ao buscar questões: ' + error.message, 'err');
       if (!data || !data.length) return toast('Cadastre questões primeiro no painel Admin.', 'err');
       const itens = data.sort(() => Math.random() - 0.5).slice(0, qtd);
       if (itens.length < qtd) toast(`Banco tem ${itens.length} itens. Montando com todos disponíveis.`);
@@ -812,20 +745,21 @@
         if (resp === null) branco++;
         else if (resp === q.gabarito) { acertou = true; acertos++; if (q.materias?.tipo === 'basica') p1 += 1; else p2 += 1; }
         else { acertou = false; erros++; if (q.materias?.tipo === 'basica') p1 -= 0.5; else p2 -= 0.5; }
-        return { user_id: state.user.id, questao_id: q.id, resposta: resp, acertou };
+        return { user_id: NAY_USER_ID, questao_id: q.id, resposta: resp, acertou };
       });
       const liquida = acertos - (erros * 0.5);
       const minP2 = s.trilha === 'analista' ? 24 : 18;
       const aprovado = s.modo === 'completo' ? (p1 >= 12 && p2 >= minP2) : null;
 
-      const { data: simRow } = await sb.from('simulados').insert({
-        user_id: state.user.id, trilha: s.trilha, modo: s.modo, titulo: s.titulo,
+      const { data: simRow, error } = await sb.from('simulados').insert({
+        user_id: NAY_USER_ID, trilha: s.trilha, modo: s.modo, titulo: s.titulo,
         total_itens: s.itens.length, tempo_limite_min: Math.round(s.tempoTotal / 60),
         tempo_gasto_seg: s.tempoTotal - s.restante, acertos, erros, em_branco: branco,
         nota_p1: p1, nota_p2: p2, nota_liquida: liquida, aprovado, finalizado: true,
         finalizado_em: new Date().toISOString()
       }).select().single();
 
+      if (error) toast('Erro ao salvar simulado: ' + error.message, 'err');
       if (simRow) {
         rows.forEach(r => r.simulado_id = simRow.id);
         await sb.from('respostas_usuario').insert(rows);
@@ -891,9 +825,10 @@
     }
 
     async function marcarResolvido(qid, gabarito) {
-      const { data } = await sb.from('respostas_usuario').insert({
-        user_id: state.user.id, questao_id: qid, resposta: gabarito, acertou: true
+      const { data, error } = await sb.from('respostas_usuario').insert({
+        user_id: NAY_USER_ID, questao_id: qid, resposta: gabarito, acertou: true
       }).select('id, questao_id, acertou, resposta, created_at, questoes(materia_id, trilhas)').single();
+      if (error) return toast('Erro ao atualizar: ' + error.message, 'err');
       if (data) state.respostas.push(data);
       toast('Item removido do caderno de erros!');
       renderErros();
@@ -977,7 +912,7 @@
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    initSession();
+    initApp();
   </script>
 </body>
 </html>
